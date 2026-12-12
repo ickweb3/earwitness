@@ -26,9 +26,9 @@ Earwitness is a Chrome extension. You join a call and it starts recording; you l
 | [Tactiq](https://tactiq.io/buy) | free plan; Pro $8 a user per month | no | no audio at all, text only | free: 5 AI credits a month |
 | [Granola](https://www.granola.ai/pricing) | free plan; Business $14 a user per month | no | no audio at all, text only | free: 30 days of history |
 
-Prices and limits are from the vendors' pricing and help pages, December 2026. These services also write summaries, search across meetings and push notes into a CRM; Earwitness does none of that. It gives you the recording and, if you want, a transcript. A transcript costs what AssemblyAI charges your own key, about $0.46 per hour of call at their list price (a stereo file is billed as two channels).
+Prices and limits are from the vendors' pricing and help pages, December 2026. Earwitness gives you the recording and, if you want, a transcript that you can hand to any LLM. Transcripts run on your own AssemblyAI key: the free tier gives $50 in credits with no card, about 108 hours of calls, and after that it is about $0.46 per hour of call (a stereo file is billed as two channels).
 
-Earwitness was formerly Meet Recorder. The numbers from my first 16 recorded calls (disk use, transcript cost) and the pipeline I run around it are in [the write-up on ickweb3.com](https://www.ickweb3.com/blog/google-meet-recorder).
+The numbers from my first 16 recorded calls (disk use, transcript cost) and the pipeline I run around it are in [the write-up on ickweb3.com](https://www.ickweb3.com/blog/google-meet-recorder).
 
 ### With open-source recorders
 
@@ -147,8 +147,8 @@ The end-to-end test serves a fake Meet page (440 Hz "me", 880 Hz "others") and c
 
 </details>
 
-## Credits and licence
+## Licence
 
-Earwitness is a fork of [OwnTape](https://github.com/AlexJoom/OwnTape) (MIT), which gave it the crash-safe file writer, the manual tab recording and the popup. The sender-track hook in `extension/src/page-hook.js` is adapted from [mova-flow-meet-recorder](https://github.com/f3an/mova-flow-meet-recorder) (Apache-2.0). See [LICENSE](LICENSE), [LICENSE-APACHE-mova-flow](LICENSE-APACHE-mova-flow) and [NOTICE](NOTICE).
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 Google Meet is a trademark of Google LLC. Earwitness is not affiliated with or endorsed by Google.

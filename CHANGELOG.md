@@ -2,7 +2,7 @@
 
 ## 1.2.1
 
-- Renamed from Meet Recorder to Earwitness: the extension name, the logo, the repository (`ickweb3/earwitness`; the old address redirects) and the package file. Settings, the `MeetRec` folder and recordings are unchanged.
+- The extension is now called Earwitness: the extension name, the logo, the repository (`ickweb3/earwitness`; the old address redirects) and the package file. Settings, the `MeetRec` folder and recordings are unchanged.
 
 ## 1.2.0
 
