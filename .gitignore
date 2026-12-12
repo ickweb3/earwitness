@@ -1,0 +1,16 @@
+dist/
+node_modules/
+*.zip
+*.crx
+*.pem
+.DS_Store
+__pycache__/
+.venv/
+
+# Never commit recordings
+*.webm
+*.mp4
+*.mkv
+
+# Before/after shots of the redesign (the "before" shows the upstream look)
+design/redesign-*/

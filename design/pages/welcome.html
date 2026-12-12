@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Meet Recorder — first-run page. Open it from the service worker on
+  chrome.runtime.onInstalled (reason === "install").
+  - Static. Optional JS hook: #btn-mic opens mic-permission.html.
+  - Name only in <title> and .js-app-name.
+  - Step 2 art shows the puzzle-piece menu: Chrome hides new extension
+    icons there until the user pins them.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome – Meet Recorder</title>
+  <link rel="stylesheet" href="pages.css">
+  <script src="welcome.js" type="module"></script>
+</head>
+<body>
+<main class="page page--wide">
+  <div class="brand">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
+    <div>
+      <p class="brand__name js-app-name">Meet Recorder</p>
+      <p class="brand__tag">Local recorder for Google Meet™</p>
+    </div>
+  </div>
+
+  <h1>Record your calls in three steps</h1>
+  <p class="lead">Video and all voices go into one file on your computer. No account, no server, no tracking.</p>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="step__art" aria-hidden="true">
+        <svg viewBox="0 0 120 72" fill="none"><rect x="6" y="6" width="108" height="60" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="2"/><path d="M6 20h108" stroke="var(--border)" stroke-width="2"/><circle cx="16" cy="13" r="2.5" fill="var(--border)"/><circle cx="24" cy="13" r="2.5" fill="var(--border)"/><rect x="18" y="28" width="38" height="28" rx="4" fill="var(--surface-2)"/><rect x="62" y="28" width="38" height="28" rx="4" fill="var(--surface-2)"/><circle cx="37" cy="39" r="5" fill="var(--muted)" opacity=".5"/><circle cx="81" cy="39" r="5" fill="var(--muted)" opacity=".5"/></svg>
+      </div>
+      <span class="step__num" aria-hidden="true">1</span>
+      <h2>Join your call</h2>
+      <p>Open your call on <strong>meet.google.com</strong> in Chrome, as usual.</p>
+    </li>
+    <li class="step">
+      <div class="step__art" aria-hidden="true">
+        <svg viewBox="0 0 120 72" fill="none"><rect x="6" y="18" width="108" height="36" rx="18" fill="var(--card)" stroke="var(--border)" stroke-width="2"/><path d="M58 30h6v-3a3 3 0 0 1 6 0v3h6v6h-3a3 3 0 0 0 0 6h3v6H58z" fill="var(--muted)" opacity=".55"/><g transform="translate(86 25) scale(1.375)"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></g><path d="M99 50l5 12 2-5 5-2z" fill="var(--text)" stroke="var(--card)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="step__num" aria-hidden="true">2</span>
+      <h2>Click the icon</h2>
+      <!-- #pin-hint: hide it when the icon is pinned (chrome.action.getUserSettings().isOnToolbar). -->
+      <p>Click the <span class="js-app-name">Meet Recorder</span> icon in the toolbar.<span id="pin-hint"> Do not see it? Click the <strong>puzzle piece</strong>, then <strong>pin</strong> it.</span></p>
+    </li>
+    <li class="step">
+      <div class="step__art" aria-hidden="true">
+        <svg viewBox="0 0 120 72" fill="none"><rect x="20" y="22" width="80" height="28" rx="4" fill="#006457"/><circle cx="38" cy="36" r="4" fill="#fff"/><rect x="50" y="33" width="38" height="6" rx="3" fill="#fff" opacity=".9"/></svg>
+      </div>
+      <span class="step__num" aria-hidden="true">3</span>
+      <h2>Press Start</h2>
+      <p>Tell the participants that you record, then press <strong>Start recording</strong>. Press <strong>Stop</strong> to save the file.</p>
+    </li>
+  </ol>
+
+
+  <div class="card">
+    <h2>Optional: include your own voice</h2>
+    <p>The Meet tab gives the voices of the other participants. To record your voice too, allow the microphone once.</p>
+    <div class="btn-row">
+      <a class="btn btn--secondary" id="btn-mic" href="mic-permission.html">Allow microphone</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Good to know</h2>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>When the recording starts, Meet Recorder can <strong>post a notice in the call chat</strong>, so the participants know. You can edit the text or turn it off. Also say it aloud: not everyone reads the chat.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Recordings go to your <strong>Downloads</strong> folder as <strong>.webm</strong> video files. VLC, Chrome and most video players open them.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keep the Meet tab open while you record. If you close it, the recording stops and the part so far is saved.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing leaves your computer. The code is open: you can check it.</span></li>
+    </ul>
+  </div>
+
+  <footer class="footer">
+    <span>Free and open source (MIT)</span>
+    <a href="https://github.com/ickweb3/meet-recorder" id="link-source">Source code</a>
+    <a href="https://github.com/ickweb3/meet-recorder/blob/main/PRIVACY.md" id="link-privacy">Privacy</a>
+    <span>Google Meet is a trademark of Google LLC. Meet Recorder is an independent project, not made or endorsed by Google.</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!doctype html>
+<!--
+  Meet Recorder — production popup template.
+  ------------------------------------------------------------------
+  Copy this file to the extension as popup.html (with popup.css).
+  - Every state is a <section data-state="…" hidden>. popup.js shows
+    exactly one: remove `hidden` from it, add `hidden` to the others.
+  - Elements that popup.js fills or listens to have an id (js hooks).
+  - The product name occurs ONLY in elements with class "js-app-name"
+    and in <title>. Replace it there (or fill it from
+    chrome.i18n.getMessage("appName")).
+  - No inline scripts, no inline handlers, no inline style attributes.
+  - Visual reference for every state: design/popup/states.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=340">
+  <title>Meet Recorder</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body class="mr-body">
+<div class="mr-popup" id="app">
+
+  <header class="mr-header">
+    <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
+    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <span class="mr-pill" id="privacy-pill" title="Nothing leaves your computer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span id="privacy-pill-text">100% local</span>
+    </span>
+    <!-- Opens the Settings view. Hide it in starting / recording / saving. -->
+    <button class="mr-iconbtn" id="btn-open-settings" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- Screen-reader announcements for state changes. popup.js writes a
+       short sentence here on every state change ("Recording started"). -->
+  <p id="sr-status" class="mr-visually-hidden" role="status" aria-live="polite"></p>
+
+  <main>
+    <!-- 0. RECOVERY (not a state) =================================== -->
+    <!-- Shown ABOVE the idle states (not-meet, ready, saved, error) when a
+         recording stopped before it was saved. JS: clone #recovery-item for
+         each item, fill name + meta, remove `hidden` from #recovery.
+         Title: "A recording was not saved" / "2 recordings were not saved".
+         .mr-recovery__name shows "<meeting code> · <local date, time>"
+         (e.g. "abc-defg-hij · 10 Nov, 14:03"); put the full file name in its `title`.
+         Delete = 2 clicks in the button (no confirm() dialog):
+           1st click → add class "is-confirming", label "Delete for good?";
+           2nd click within 4 s → delete; else restore the label. -->
+    <section class="mr-recovery" id="recovery" aria-labelledby="t-recovery" hidden>
+      <div class="mr-recovery__head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <h2 class="mr-recovery__title" id="t-recovery">A recording was not saved</h2>
+      </div>
+      <ul class="mr-recovery__list" id="recovery-list"></ul>
+      <template id="recovery-item">
+        <li class="mr-recovery__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+          <div class="mr-recovery__info">
+            <span class="mr-recovery__name" title="meet-abc-defg-hij-2026-11-10-1403.webm">abc-defg-hij · 10 Nov, 14:03</span>
+            <span class="mr-recovery__meta">23 min · 140 MB · kept on this computer</span>
+          </div>
+          <div class="mr-recovery__actions">
+            <button class="mr-btn mr-btn--secondary mr-btn--sm mr-recovery__save" type="button">Save file</button>
+            <button class="mr-btn mr-btn--ghost mr-btn--sm mr-btn--danger mr-recovery__delete" type="button">Delete</button>
+          </div>
+        </li>
+      </template>
+    </section>
+    <!-- 1. NOT ON A MEET TAB ======================================= -->
+    <section class="mr-state" data-state="not-meet" aria-labelledby="t-not-meet" hidden>
+      <div class="mr-hero">
+        <div class="mr-hero__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+        </div>
+        <h2 class="mr-title" id="t-not-meet">Open a Google Meet call</h2>
+        <p class="mr-text">You can record only in a tab on <strong>meet.google.com</strong>. Join the call, then click this icon again.</p>
+      </div>
+      <div class="mr-actions">
+        <a class="mr-btn mr-btn--secondary" id="btn-open-meet" href="https://meet.google.com/" target="_blank" rel="noopener">
+          Go to meet.google.com
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. READY =================================================== -->
+    <section class="mr-state" data-state="ready" aria-labelledby="t-ready" hidden>
+      <h2 class="mr-title" id="t-ready">Ready to record this call</h2>
+      <p class="mr-summary"><strong>Audio records on its own</strong> as soon as you join the call (Settings → Record calls automatically). The Start button below is only for a video recording.</p>
+
+      <div class="mr-target">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+        <div class="mr-target__text">
+          <span class="mr-target__label">Tab to record</span>
+          <span class="mr-target__value" id="target-name">meet.google.com/abc-defg-hij</span>
+        </div>
+      </div>
+
+      <div class="mr-switch-row">
+        <div class="mr-switch-row__text">
+          <label class="mr-switch-row__label" for="mic-toggle">Include my microphone</label>
+          <span class="mr-switch-row__hint" id="mic-hint">Adds your voice. The tab gives the other voices.</span>
+        </div>
+        <input class="mr-switch" type="checkbox" role="switch" id="mic-toggle" aria-describedby="mic-hint" checked>
+      </div>
+
+      <!-- Consent aid. CSS (:has) switches the reminder text when the toggle
+           is off. The message text is edited in the Settings view. -->
+      <div class="mr-notice">
+        <div class="mr-switch-row">
+          <div class="mr-switch-row__text">
+            <label class="mr-switch-row__label" for="notice-toggle">Post a notice in the call chat</label>
+            <span class="mr-switch-row__hint" id="notice-hint">Meet Recorder posts your message when the recording starts.</span>
+          </div>
+          <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle" aria-describedby="notice-hint" checked>
+        </div>
+      </div>
+
+      <!-- Summary of the Settings view. #quality-summary = "Standard" | "High". -->
+      <p class="mr-summary">Video quality: <strong id="quality-summary">Standard</strong> · <button class="mr-link" id="btn-change-settings" type="button">Change</button></p>
+
+      <div class="mr-callout" id="consent-reminder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+        <p class="mr-consent-on"><strong>Also say it aloud.</strong> Not everyone reads the chat.</p>
+        <p class="mr-consent-off"><strong>Tell the participants that you record.</strong> In many countries, the law requires their consent.</p>
+      </div>
+
+      <div class="mr-actions">
+        <button class="mr-btn mr-btn--primary mr-btn--lg" id="btn-start" type="button">
+          <span class="mr-recdot" aria-hidden="true"></span>
+          Start recording
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. STARTING ================================================ -->
+    <section class="mr-state" data-state="starting" aria-labelledby="t-starting" hidden>
+      <h2 class="mr-title" id="t-starting">Starting…</h2>
+      <p class="mr-text">Connecting to the tab audio and video. This takes one or two seconds.</p>
+      <div class="mr-actions">
+        <button class="mr-btn mr-btn--primary mr-btn--lg" type="button" disabled>
+          <span class="mr-spinner" aria-hidden="true"></span>
+          Starting…
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. RECORDING =============================================== -->
+    <section class="mr-state" data-state="recording" aria-labelledby="t-recording" hidden>
+      <div class="mr-rec">
+        <h2 class="mr-rec__status" id="t-recording">
+          <span class="mr-rec__dot" aria-hidden="true"></span>
+          Recording
+        </h2>
+        <!-- role=timer is not announced every second (aria-live off). -->
+        <div class="mr-rec__timer" id="timer" role="timer" aria-label="Elapsed time">00:12:34</div>
+        <ul class="mr-meta">
+          <li class="mr-chip" id="mic-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <span id="mic-chip-text">Mic on</span>
+          </li>
+          <li class="mr-chip" id="quality-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            <span id="quality-chip-text">Standard</span>
+          </li>
+          <li class="mr-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg>
+            <span id="size-chip-text">86 MB</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Consent aid status. JS removes `hidden` from ONE block; all stay hidden if the toggle was off.
+           "posted" only after the message is verified in the chat. -->
+      <div class="mr-notice-status" data-notice="pending" hidden>
+        <span class="mr-spinner mr-spinner--sm" aria-hidden="true"></span>
+        <span>Posting the notice in the chat…</span>
+      </div>
+      <div class="mr-notice-status mr-notice-status--ok" data-notice="posted" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span>Notice posted in the chat</span>
+        <button class="mr-btn mr-btn--ghost mr-btn--sm" id="btn-notice-repost" type="button">Post the notice again</button>
+      </div>
+      <div class="mr-callout mr-notice-failed mr-warn" data-notice="failed" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div>
+          <p><strong>The notice was not posted.</strong> Tell the participants yourself. The recording continues.</p>
+          <div class="mr-inline-actions">
+            <button class="mr-btn mr-btn--secondary mr-btn--sm" id="btn-notice-copy" type="button">Copy the text</button>
+            <button class="mr-btn mr-btn--ghost mr-btn--sm" id="btn-notice-retry" type="button">Try again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Microphone failed at the start; the recording continues without the
+           user's voice. Title from MIC_TEXTS[kind].title. Also set the mic chip to "Mic off". -->
+      <div class="mr-callout mr-notice-failed mr-warn" id="mic-warning" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>
+        <div>
+          <p><strong id="mic-warning-title">The microphone cannot be used.</strong> Your voice is not in the recording. The recording continues.</p>
+          <p class="mr-error-detail" id="mic-warning-detail"></p>
+          <!-- #btn-mic-fix opens mic-permission.html in a new tab (the page tells the user to fix it
+               after the recording). #btn-mic-copy copies the technical line; label "Copied" for 2 s.
+               Hide #btn-mic-copy when #mic-warning-detail is empty. -->
+          <div class="mr-inline-actions">
+            <button class="mr-btn mr-btn--secondary mr-btn--sm" id="btn-mic-fix" type="button">How to fix</button>
+            <button class="mr-btn mr-btn--ghost mr-btn--sm" id="btn-mic-copy" type="button">Copy details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slow picture: fewer than ~10 frames per second for 30 s (screen locked or asleep,
+           window covered). Informative, not an error: calm info style, role="status", no buttons.
+           Remove `hidden` when it starts; add it again when the frame rate is normal for some seconds.
+           Can show together with the two warnings above (all three: 589 px). -->
+      <div class="mr-callout mr-callout--info mr-warn" id="video-warning" role="status" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7.5V10l1.6 1.2"/></svg>
+        <p><strong>The picture updates slowly.</strong> Keep the Meet window visible and the computer awake.</p>
+      </div>
+
+      <!-- Hidden by CSS when a warning shows (keeps the popup under 600 px). -->
+      <p class="mr-text mr-rec-hint">You can close this window. The recording continues until you click <strong>Stop</strong> or close the Meet tab.</p>
+
+      <div class="mr-actions">
+        <button class="mr-btn mr-btn--stop mr-btn--lg" id="btn-stop" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          Stop and save
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. SAVING ================================================== -->
+    <section class="mr-state" data-state="saving" aria-labelledby="t-saving" hidden>
+      <h2 class="mr-title" id="t-saving">Saving the recording…</h2>
+      <!-- Native <progress>: without a value attribute it is indeterminate (moving bar).
+           When the percentage is known: set value (0–100) and #saving-pct text ("45 %"). -->
+      <div class="mr-saving">
+        <span id="saving-label">Writing the video file</span>
+        <span class="mr-saving__pct" id="saving-pct" aria-hidden="true"></span>
+      </div>
+      <progress class="mr-meter" id="saving-progress" max="100" aria-labelledby="saving-label"></progress>
+      <p class="mr-text">Long calls can take some seconds. Do not close Chrome.</p>
+    </section>
+
+    <!-- 6. SAVED =================================================== -->
+    <section class="mr-state" data-state="saved" aria-labelledby="t-saved" hidden>
+      <div class="mr-hero">
+        <div class="mr-hero__icon mr-hero__icon--ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2 class="mr-title" id="t-saved">Recording saved</h2>
+      </div>
+      <div class="mr-file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+        <span class="mr-file__name" id="file-name">meet-abc-defg-hij-2026-11-10-1403.webm</span>
+        <span class="mr-file__meta" id="file-meta">48 min · 312 MB · Downloads folder</span>
+      </div>
+      <div class="mr-actions">
+        <button class="mr-btn mr-btn--primary" id="btn-show-folder" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Show in folder
+        </button>
+        <button class="mr-btn mr-btn--secondary" id="btn-record-again" type="button">Record again</button>
+      </div>
+    </section>
+
+    <!-- 7. ERROR =================================================== -->
+    <!-- popup.js fills #error-title, #error-text and the button labels.
+         See states.html for the texts of each error. -->
+    <section class="mr-state" data-state="error" aria-labelledby="error-title" hidden>
+      <div class="mr-hero">
+        <div class="mr-hero__icon mr-hero__icon--error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
+        </div>
+        <h2 class="mr-title" id="error-title">Microphone access is blocked</h2>
+        <p class="mr-text" id="error-text">Chrome does not let the extension use your microphone. Allow it once, then try again. Or record only the call audio.</p>
+        <!-- Technical reason (optional). Fill and unhide; keep it out of #error-text. -->
+        <p class="mr-error-detail" id="error-detail" hidden></p>
+      </div>
+      <div class="mr-actions">
+        <button class="mr-btn mr-btn--primary" id="btn-error-primary" type="button">Allow microphone</button>
+        <button class="mr-btn mr-btn--secondary" id="btn-error-secondary" type="button">Record without my microphone</button>
+      </div>
+    </section>
+
+    <!-- 9. SETTINGS (a view, not a recording state) ======================
+         Open from #btn-open-settings or #btn-change-settings; #btn-settings-back
+         returns to the previous state. Save each change at once in
+         chrome.storage.local (no Save button); announce "Saved" in #sr-status.
+         The view is not available during a recording, so changes always apply to the next one.
+         Size texts (.js-size-*): measured values (5-minute runs, still → much motion):
+         Standard 0.45–1.07 GB/h, High 0.52–1.95 GB/h.
+         Quality: radio group name="quality", values standard | high. -->
+    <section class="mr-state" data-state="settings" aria-labelledby="t-settings" hidden>
+      <div class="mr-viewhead">
+        <button class="mr-iconbtn" id="btn-settings-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h2 class="mr-title" id="t-settings">Settings</h2>
+      </div>
+
+      <div class="mr-switch-row">
+        <div class="mr-switch-row__text">
+          <label class="mr-switch-row__label" for="auto-toggle">Record calls automatically</label>
+          <span class="mr-switch-row__hint" id="auto-hint">Starts when you join a Meet call and stops when you leave. Audio only: you + everyone else, saved to Downloads/<span id="auto-folder">MeetRec</span>.</span>
+        </div>
+        <input class="mr-switch" type="checkbox" role="switch" id="auto-toggle" aria-describedby="auto-hint" checked>
+      </div>
+      <div class="mr-switch-row">
+        <div class="mr-switch-row__text">
+          <label class="mr-switch-row__label" for="names-toggle">Save speaker names</label>
+          <span class="mr-switch-row__hint" id="names-hint">Turns on Meet captions during the recording (only on your screen) to log who spoke when.</span>
+        </div>
+        <input class="mr-switch" type="checkbox" role="switch" id="names-toggle" aria-describedby="names-hint" checked>
+      </div>
+
+      <fieldset class="mr-options">
+        <legend class="mr-label">Video quality</legend>
+        <label class="mr-option" data-option="standard">
+          <input type="radio" name="quality" value="standard" checked>
+          <span class="mr-option__text">
+            <span class="mr-option__name">Standard <span class="mr-option__tag">Default</span></span>
+            <span class="mr-option__desc">Up to 1080p · <span class="js-size-standard">up to about 1 GB per hour</span></span>
+          </span>
+        </label>
+        <label class="mr-option" data-option="high">
+          <input type="radio" name="quality" value="high">
+          <span class="mr-option__text">
+            <span class="mr-option__name">High</span>
+            <span class="mr-option__desc">Sharper only if the Meet window is larger than 1920×1080 pixels (large or HiDPI screens).</span>
+            <span class="mr-option__desc">Uses more processor power · <span class="js-size-high">up to about 2 GB per hour</span></span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="mr-callout mr-callout--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <p><strong>For a sharp shared screen:</strong> pin the presentation in Meet and make the window large. The recording shows what the tab shows.</p>
+      </div>
+
+      <div class="mr-field">
+        <div class="mr-field__head">
+          <label class="mr-label" for="notice-text">Message in the call chat</label>
+          <button class="mr-link mr-link--sm" id="btn-notice-reset" type="button">Reset</button>
+        </div>
+        <textarea class="mr-textarea" id="notice-text" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+      </div>
+
+      <details class="mr-disclosure" id="settings-transcripts">
+        <summary>Transcripts</summary>
+        <div class="mr-disclosure__body">
+          <div class="mr-switch-row">
+            <div class="mr-switch-row__text">
+              <label class="mr-switch-row__label" for="transcribe-toggle">Transcribe recordings</label>
+              <span class="mr-switch-row__hint" id="transcribe-hint">Sends the audio of each automatic recording to AssemblyAI with your own API key. Off: nothing leaves your computer.</span>
+            </div>
+            <input class="mr-switch" type="checkbox" role="switch" id="transcribe-toggle" aria-describedby="transcribe-hint">
+          </div>
+          <div class="mr-subfields" id="transcribe-fields" hidden>
+            <div class="mr-field">
+              <div class="mr-field__head">
+                <label class="mr-label" for="assemblyai-key">AssemblyAI API key</label>
+                <button class="mr-link mr-link--sm" id="btn-key-toggle" type="button">Show</button>
+              </div>
+              <input class="mr-input" id="assemblyai-key" type="password" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="mr-field">
+              <label class="mr-label" for="transcript-language">Language</label>
+              <input class="mr-input" id="transcript-language" type="text" placeholder="auto" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="mr-field">
+              <label class="mr-label" for="owner-name">Your name in transcripts</label>
+              <input class="mr-input" id="owner-name" type="text" value="Me" placeholder="Me" autocomplete="off" aria-describedby="owner-hint">
+              <span class="mr-switch-row__hint" id="owner-hint">Use your name as Meet shows it, so your own tile is not taken for another speaker.</span>
+            </div>
+            <p class="mr-status-line" id="transcript-status" role="status"></p>
+          </div>
+        </div>
+      </details>
+
+      <details class="mr-disclosure" id="settings-folders">
+        <summary>Folders</summary>
+        <div class="mr-disclosure__body">
+          <p class="mr-switch-row__hint" id="folders-hint">Inside your Downloads folder. Subfolders allowed (e.g. Calls/2026).</p>
+          <div class="mr-field">
+            <label class="mr-label" for="recordings-folder">Recordings folder</label>
+            <input class="mr-input" id="recordings-folder" type="text" value="MeetRec" placeholder="MeetRec" aria-describedby="folders-hint" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="mr-field">
+            <label class="mr-label" for="transcripts-folder">Transcripts folder</label>
+            <input class="mr-input" id="transcripts-folder" type="text" placeholder="same as recordings" aria-describedby="folders-hint" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </details>
+    </section>
+    <!-- Discoverability tips (developer hooks, branch "discoverability").
+         JS shows #tips only in the idle views: not-meet, ready, saved, error.
+         CSS also hides it with the recovery card (600 px limit).
+         #pin-hint: only when chrome.action.getUserSettings().isOnToolbar is false.
+         (No keyboard shortcut: cancelled by the user.) -->
+    <div class="mr-tips" id="tips" hidden>
+      <p class="mr-tip" id="pin-hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+    </div>
+  </main>
+
+  <footer class="mr-footer">
+    <span>Saves to your Downloads folder</span>
+    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help" target="_blank" rel="noopener">Help</a>
+  </footer>
+</div>
+</body>
+</html>

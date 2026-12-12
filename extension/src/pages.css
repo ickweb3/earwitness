@@ -1,0 +1,154 @@
+/* Meet Recorder · evergreen, paper and ink */
+:root {
+  --md-primary: #006457;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d6f3e8;
+  --md-on-primary-container: #004a40;
+  --md-surface: #f7f8f4;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #eff2ed;
+  --md-surface-container-high: #e8ede8;
+  --md-surface-container-highest: #dce4df;
+  --md-on-surface: #172923;
+  --md-on-surface-variant: #455953;
+  --md-outline: #647670;
+  --md-outline-variant: #ced9d2;
+  --md-rec: #b41c33;
+  --md-on-rec: #ffffff;
+  --md-rec-label: #a6142b;
+  --md-rec-dot: #b41c33;
+  --md-warn-container: #fff0cd;
+  --md-on-warn-container: #714600;
+  --md-ok: #356520;
+  --md-ok-container: #e4f4d5;
+  --md-on-ok-container: #2b551b;
+  --md-hover: 8%;
+  --md-pressed: 12%;
+  --md-shape-xs: 3px;
+  --md-shape-sm: 5px;
+  --md-shape-md: 7px;
+  --md-shape-lg: 9px;
+  --md-shape-full: 999px;
+  --md-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: #78e2c4;
+    --md-on-primary: #062f29;
+    --md-primary-container: #144c41;
+    --md-on-primary-container: #c4ffec;
+    --md-surface: #101917;
+    --md-surface-container-lowest: #1b2926;
+    --md-surface-container-low: #1b2926;
+    --md-surface-container: #20302c;
+    --md-surface-container-high: #263933;
+    --md-surface-container-highest: #324740;
+    --md-on-surface: #f2f8f4;
+    --md-on-surface-variant: #b6cac2;
+    --md-outline: #91aaa0;
+    --md-outline-variant: #3c514b;
+    --md-rec: #cb2940;
+    --md-on-rec: #ffffff;
+    --md-rec-label: #ffabb5;
+    --md-rec-dot: #ff6b7b;
+    --md-warn-container: #493516;
+    --md-on-warn-container: #ffe0a2;
+    --md-ok: #a9df87;
+    --md-ok-container: #234425;
+    --md-on-ok-container: #c8f5b0;
+    color-scheme: dark;
+  }
+}
+
+/* Aliases used by the inline step art in welcome.html (do not rename). */
+:root {
+  --card: var(--md-surface-container-lowest); --border: var(--md-outline-variant);
+  --surface-2: var(--md-surface-container-highest); --muted: var(--md-on-surface-variant); --text: var(--md-on-surface);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--md-surface); color: var(--md-on-surface); font: 16px/24px var(--md-font); letter-spacing: normal; -webkit-font-smoothing: antialiased; } /* body-large */
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; border-radius: var(--md-shape-xs); }
+a { color: var(--md-primary); text-underline-offset: 2px; }
+
+.page { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
+.page--wide { max-width: 880px; }
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--md-outline-variant); }
+.brand svg { width: 36px; height: 36px; flex: none; }
+.brand__name { font-size: 20px; line-height: 24px; letter-spacing: -.035em; font-weight: 750; margin: 0; }
+.brand__tag { font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); margin: 0; }
+
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.22; font-weight: 740; letter-spacing: -.035em; margin: 0 0 12px; } /* headline/display-small */
+.lead { font-size: 18px; line-height: 28px; color: var(--md-on-surface-variant); margin: 0 0 32px; max-width: 56ch; }
+
+.card, .step { border: 1px solid var(--md-outline-variant); box-shadow: 0 3px 0 rgb(0 35 25 / .05); }
+.card { background: var(--md-surface-container-low); border-radius: var(--md-shape-lg); padding: 24px; }
+.card + .card { margin-top: 16px; }
+.card h2 { font-size: 22px; line-height: 28px; font-weight: 680; margin: 0 0 8px; } /* title-large */
+.card p { margin: 0 0 12px; color: var(--md-on-surface-variant); }
+.card p:last-child { margin-bottom: 0; }
+
+/* buttons, square shape (Expressive), medium size 48px. */
+.btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 24px;
+  font: 650 15px/20px var(--md-font); letter-spacing: normal;
+  border-radius: var(--md-shape-lg); border: 1px solid transparent; cursor: pointer; text-decoration: none;
+}
+.btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity .15s linear; pointer-events: none; }
+.btn:hover::after { opacity: .08; }
+.btn:active::after { opacity: .12; }
+.btn svg { width: 20px; height: 20px; }
+.btn--primary { background: var(--md-primary); color: var(--md-on-primary); }
+.btn--secondary { background: transparent; color: var(--md-primary); border-color: var(--md-outline); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+/* Status panels (permission page): cards in container colours. */
+.status { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: var(--md-shape-lg); margin-top: 20px; }
+.status svg { width: 24px; height: 24px; flex: none; margin-top: 0; }
+.status h2 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 4px; }
+.status p { margin: 0; }
+.status p + p, .status .how + p, .status p + .btn-row, .status .btn-row + p { margin-top: 10px; }
+.status--error p, .status--error .note, .status--error .how, .status--error .how strong { color: inherit; }
+.status--error .btn--secondary { color: inherit; border-color: currentColor; }
+.os-line { display: block; }
+.detail { margin-top: 10px; padding: 6px 10px; border-radius: var(--md-shape-sm); background: rgb(0 0 0 / .06); font: 12px/1.4 var(--md-mono); overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { .detail { background: rgb(255 255 255 / .08); } }
+.status--ok { background: var(--md-ok-container); color: var(--md-on-ok-container); }
+.status--ok p { color: inherit; }
+/* Errors in amber: red is only for recording and stop. */
+.status--error { background: var(--md-warn-container); color: var(--md-on-warn-container); }
+.status--info { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+/* Ordered help steps */
+.how { margin: 12px 0 0; padding-left: 22px; color: var(--md-on-surface-variant); }
+.how li { margin: 4px 0; }
+.how strong, .how kbd { color: var(--md-on-surface); }
+kbd { font: 500 13px/1 var(--md-mono); padding: 3px 7px; border-radius: var(--md-shape-xs); background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+
+/* Facts list (privacy) */
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.facts li { display: flex; gap: 12px; align-items: flex-start; color: var(--md-on-surface-variant); }
+.facts svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--md-ok); }
+
+/* Welcome: 3 steps */
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.step { position: relative; background: var(--md-surface-container-low); border-radius: var(--md-shape-lg); padding: 16px 16px 20px; display: grid; gap: 10px; align-content: start; }
+.step__num { position: absolute; top: 24px; left: 24px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--md-primary); color: var(--md-on-primary); font: 650 13px var(--md-mono); }
+.step h2 { font-size: 18px; line-height: 24px; font-weight: 680; margin: 0; }
+.step p { margin: 0; color: var(--md-on-surface-variant); font-size: 15px; line-height: 22px; }
+.step__art { height: 116px; border-radius: var(--md-shape-sm); background: var(--md-primary-container); display: grid; place-items: center; }
+.step__art svg { height: 64px; width: auto; }
+
+.note { font-size: 14px; line-height: 20px; color: var(--md-on-surface-variant); }
+.footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--md-outline-variant); font-size: 14px; color: var(--md-on-surface-variant); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer a { color: var(--md-on-surface-variant); }
+
+@media (prefers-reduced-motion: reduce) { .btn::after { transition: none; } }

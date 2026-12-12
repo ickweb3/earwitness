@@ -1,0 +1,15 @@
+{
+  "name": "meet-recorder",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Chrome extension that records Google Meet calls to a local audio file automatically: no bot, no click, no upload.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/fake-call.mjs audio && node tests/e2e/fake-call.mjs webaudio && node tests/e2e/fake-call.mjs watchdog && node tests/e2e/fake-call.mjs retry && node tests/e2e/fake-call.mjs silent",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

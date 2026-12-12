@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Recorder",
+  "short_name": "Meet Recorder",
+  "version": "1.2.0",
+  "description": "Records Google Meet calls (you + everyone else) to a local audio file, automatically, with no bot.",
+  "homepage_url": "https://github.com/ickweb3/meet-recorder",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Meet Recorder",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon-idle-16.png",
+      "32": "icons/icon-idle-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "downloads",
+    "notifications",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabCapture",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://api.assemblyai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "src/page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "src/meet-auto.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

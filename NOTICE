@@ -1,0 +1,10 @@
+Meet Recorder
+Copyright (c) 2026 Meet Recorder contributors
+
+This product is a fork of OwnTape (https://github.com/AlexJoom/OwnTape),
+Copyright (c) 2026 OwnTape contributors, MIT License (see LICENSE).
+
+extension/src/page-hook.js contains code adapted from callAudioHook.ts of
+mova-flow-meet-recorder (https://github.com/f3an/mova-flow-meet-recorder),
+licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-mova-flow).
+The adapted code was modified.

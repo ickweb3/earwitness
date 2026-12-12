@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 259 32" role="img" aria-label="Meet Recorder">
+<title>Meet Recorder</title>
+<g fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<g transform="scale(2)"><g transform="translate(0 0) scale(1)"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></g></g>
+<path transform="translate(44 6)" stroke="#78e2c4" d="M0 20V0L9.5 13 19 0V20"/>
+<path transform="translate(68 6)" stroke="#78e2c4" d="M0 13H13C13 3 0 3 0 13C0 20 7 22 12 18"/>
+<path transform="translate(86 6)" stroke="#78e2c4" d="M0 13H13C13 3 0 3 0 13C0 20 7 22 12 18"/>
+<path transform="translate(104 6)" stroke="#78e2c4" d="M4 1V16Q4 21 10 20M0 6H9"/>
+<path transform="translate(124 6)" stroke="#f2f8f4" d="M0 20V0H8C17 0 17 12 8 12H0M8 12L15 20"/>
+<path transform="translate(144 6)" stroke="#f2f8f4" d="M0 13H13C13 3 0 3 0 13C0 20 7 22 12 18"/>
+<path transform="translate(162 6)" stroke="#f2f8f4" d="M12 8C8 3 0 6 0 13S8 23 12 18"/>
+<path transform="translate(179 6)" stroke="#f2f8f4" d="M0 13A7 7 0 1 0 14 13A7 7 0 1 0 0 13"/>
+<path transform="translate(198 6)" stroke="#f2f8f4" d="M0 6V20M0 13Q1 6 8 6"/>
+<path transform="translate(211 6)" stroke="#f2f8f4" d="M14 -1V20M14 13A7 7 0 1 0 0 13A7 7 0 1 0 14 13"/>
+<path transform="translate(230 6)" stroke="#f2f8f4" d="M0 13H13C13 3 0 3 0 13C0 20 7 22 12 18"/>
+<path transform="translate(248 6)" stroke="#f2f8f4" d="M0 6V20M0 13Q1 6 8 6"/>
+</g>
+</svg>
