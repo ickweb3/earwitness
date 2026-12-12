@@ -28,6 +28,8 @@ Meet Recorder is a Chrome extension. You join a call and it starts recording; yo
 
 Prices and limits are from the vendors' pricing and help pages, December 2026. These services also write summaries, search across meetings and push notes into a CRM; Meet Recorder does none of that. It gives you the recording and, if you want, a transcript. A transcript costs what AssemblyAI charges your own key, about $0.46 per hour of call at their list price (a stereo file is billed as two channels).
 
+The numbers from my first 16 recorded calls (disk use, transcript cost) and the pipeline I run around the recorder are in the write-up: [Free Fireflies alternative: an open-source Google Meet recorder](https://www.ickweb3.com/blog/google-meet-recorder).
+
 ### With open-source recorders
 
 Open-source Meet recorders are built on `chrome.tabCapture`, and Chrome gives a tab stream only after you click the extension on that tab, so a forgotten click is a lost call. Meet Recorder records inside the Meet page, so it needs no click. It also:
