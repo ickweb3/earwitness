@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildDownloadName, meetingCodeFromUrl } from '../extension/src/constants.js';
+import { buildDownloadName, meetingCodeFromUrl, migrateNoticeText, NOTICE_DEFAULT_TEXT } from '../extension/src/constants.js';
+
+test('a chat notice saved under the former product name is migrated', () => {
+  const former = ['Meet', 'Recorder'].join(' ');
+  assert.equal(migrateNoticeText(`I am recording this call with ${former}. Tell me if you do not agree.`), NOTICE_DEFAULT_TEXT);
+  assert.equal(migrateNoticeText(`Heads up: ${former} is on. ${former} saves audio only.`), 'Heads up: Earwitness is on. Earwitness saves audio only.');
+  assert.equal(migrateNoticeText('I record this call.'), 'I record this call.');
+  assert.equal(migrateNoticeText(undefined), undefined);
+});
 
 test('meeting code from Meet URLs', () => {
   assert.equal(meetingCodeFromUrl('https://meet.google.com/abc-defg-hij'), 'abc-defg-hij');

@@ -19,6 +19,7 @@ import {
   buildTranscriptDownloadName,
   meetingTitleSlug,
   meetingCodeFromUrl,
+  migrateNoticeText,
 } from './constants.js';
 import { postChatNotice } from './meet-chat.js';
 import { createTranscript, getTranscript, redactKey } from './assemblyai.js';
@@ -943,6 +944,13 @@ chrome.permissions.onRemoved.addListener(async (p) => {
 
 chrome.runtime.onStartup.addListener(() => reconcile());
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason === 'update') {
+    const { settings } = await chrome.storage.local.get('settings');
+    const migrated = migrateNoticeText(settings?.noticeText);
+    if (settings && migrated !== settings.noticeText) {
+      await chrome.storage.local.set({ settings: { ...settings, noticeText: migrated } });
+    }
+  }
   await reconcile();
   await refreshMeetTabs();
 

@@ -11,6 +11,13 @@ export const REPO_URL = 'https://github.com/ickweb3/earwitness';
 // Consent aid: default chat notice. The user can edit it (max 500 characters).
 export const NOTICE_DEFAULT_TEXT = `I am recording this call with ${PRODUCT_NAME}. Tell me if you do not agree.`;
 export const NOTICE_MAX_LENGTH = 500;
+// The product had another name up to 1.2.0. A chat notice saved back then still
+// carries it; an update swaps the name and leaves the rest of the user's text alone.
+const FORMER_PRODUCT_NAME = ['Meet', 'Recorder'].join(' ');
+export function migrateNoticeText(text) {
+  if (typeof text !== 'string' || !text.includes(FORMER_PRODUCT_NAME)) return text;
+  return text.split(FORMER_PRODUCT_NAME).join(PRODUCT_NAME);
+}
 
 // lastError text when a recording ended without a save (crash, browser closed).
 // The popup shows the "stopped unexpectedly" view (7e) for it.
