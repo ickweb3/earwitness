@@ -9,22 +9,33 @@ No bot in the call, no click, no account. Nothing leaves your computer unless yo
   <img src="docs/demo-record.gif" alt="Demo: join a Meet call, the recording starts by itself, leave the call, the files are in Downloads/MeetRec" width="880">
 </p>
 
-Meet Recorder is a Chrome extension. You join a call, it starts recording; you leave, it saves a `.webm` file and a `.json` with who spoke when into `Downloads/MeetRec/` (or another subfolder of Downloads that you choose). Everything stays on your computer by default; optional AssemblyAI transcription is off unless you turn it on with your own API key.
 
-## Why this one
+Meet Recorder is a Chrome extension. You join a call and it starts recording; you leave and a `.webm` audio file is in `Downloads/MeetRec/`, with a `.json` that says who spoke when. It is free, it needs no account, and nothing leaves your computer unless you turn on transcripts.
 
-Open-source Meet recorders are built on `chrome.tabCapture`, and Chrome gives a tab stream only after you click the extension on that tab. So they all need a click per call, and a forgotten click is a lost call. Meet Recorder records inside the Meet page instead (a script in the page's own context that taps the audio Meet plays and the audio Meet sends), so it needs no click.
+## How it compares
 
-| | Meet Recorder | Typical tabCapture recorder |
-|---|---|---|
-| Starts by itself when you join | yes | no, one click per call |
-| You and the others on separate channels | yes, stereo: left = you, right = everyone else | usually one mixed track |
-| Your voice | the track Meet actually sends: muted in Meet = silent in the file, no microphone permission | opens the microphone itself: extra permission, echo, records while you are muted |
-| Notices a broken recording during the call | yes, watchdog: banner, notification, new file | no, you find out afterwards |
-| Written to disk while recording | yes, every 2 s; a browser crash keeps the call | varies, often kept in memory |
-| Who spoke when | yes, `.json` next to the audio | rarely |
-| Health report per file | channel levels, lost chunks, restarts | no |
-| Network requests | none by default (optional AssemblyAI upload with your own key) | varies |
+### With paid notetakers
+
+| | Price | Bot joins the call | Audio file on your disk | Limits |
+|---|---|---|---|---|
+| **Meet Recorder** | free, open source | no | yes, stereo `.webm` | none |
+| [Fireflies](https://fireflies.ai/pricing) | free plan; Pro $10 a seat per month billed yearly ($18 monthly) | yes, by default | no, kept in their cloud | free: 400 minutes of storage per team; 2 hours per meeting |
+| [Otter](https://otter.ai/pricing) | free plan; Pro $8.33 a user per month billed yearly ($16.99 monthly) | yes | no, kept in their cloud | free: 300 minutes a month, 30 minutes per conversation; Pro: 1,200 minutes, 90 per meeting |
+| [tl;dv](https://tldv.io/app/pricing/) | free plan; Pro $18 a seat per month billed yearly ($29 monthly) | yes, by default | no, kept in their cloud | free: AI notes on the first 10 meetings, recordings kept 3 months; 3 hours per recording |
+| [Fathom](https://www.fathom.ai/pricing) | free plan; Premium $16 a month billed yearly ($20 monthly) | yes, by default (bot-free mode in beta) | no, kept in their cloud (you can download it) | free: advanced summaries on 5 calls a month |
+| [Tactiq](https://tactiq.io/buy) | free plan; Pro $8 a user per month | no | no audio at all, text only | free: 5 AI credits a month |
+| [Granola](https://www.granola.ai/pricing) | free plan; Business $14 a user per month | no | no audio at all, text only | free: 30 days of history |
+
+Prices and limits are from the vendors' pricing and help pages, December 2026. These services also write summaries, search across meetings and push notes into a CRM; Meet Recorder does none of that. It gives you the recording and, if you want, a transcript. A transcript costs what AssemblyAI charges your own key, about $0.46 per hour of call at their list price (a stereo file is billed as two channels).
+
+### With open-source recorders
+
+Open-source Meet recorders are built on `chrome.tabCapture`, and Chrome gives a tab stream only after you click the extension on that tab, so a forgotten click is a lost call. Meet Recorder records inside the Meet page, so it needs no click. It also:
+
+- puts you and everyone else on separate channels (left = you, right = the others);
+- takes your voice from the track Meet actually sends, so muted in Meet is silent in the file, with no microphone permission;
+- notices a broken recording during the call, closes the file and starts a new one;
+- writes to disk every 2 seconds, so a browser crash keeps the call.
 
 ## Install
 
@@ -37,21 +48,41 @@ Chrome 116 or later. Reload an open Meet tab after installing or updating.
 
 ## How it works
 
-- **Automatic audio.** With **Record calls automatically** on (Settings in the popup, on by default), the recording starts when the hang-up button appears and stops when it is gone. Audio only, stereo Opus in WebM, about 40 MB per hour.
+- **Automatic audio.** On by default: the recording starts when you join and stops when you leave. Stereo Opus in WebM, about 40 MB per hour.
 - **Manual video.** The **Start recording** button in the popup records the picture and sound of the Meet tab, with an optional chat notice for the participants.
-- **Files and folders.** By default files go to `Downloads/MeetRec/YYYY-MM-DD-HHmm-[<Title>-]meet-<code>-audio.webm` and `<same name>.json`. In Settings → **Folders**, you can set **Recordings folder** (default `MeetRec`) and **Transcripts folder** (default: same as recordings). Both are paths inside your Downloads folder; subfolders like `Calls/2026` are allowed.
-- **Speaker names.** With **Save speaker names** on, the extension turns on Meet captions on your screen during the recording and logs who spoke when (names and times, not the caption text). It turns the captions back off at the end if it turned them on.
+- **Speaker names.** The extension turns on Meet captions on your screen and logs who spoke when (names and times, not the caption text).
+- **Folders.** Recordings and transcripts go to subfolders of Downloads that you set in Settings (default `MeetRec`).
 - **Toolbar icon.** Grey bars on other tabs, the green mark on a Meet call tab, a red stop mark while it records, a red `!` when something is wrong.
 
-### The `.json` next to each recording
+## Transcripts
 
-`title`, `meetingCode`, `durationMs`, `file`, `startedAt`, `startedAtIso`, `endReason`, `extensionVersion`, `participants` (`name`, `first_s`, `last_s`), `turns` (who spoke, from when to when) and `health`:
+<p align="center">
+  <img src="docs/demo-transcript.gif" alt="Demo: turn on transcripts in Settings, get a Markdown transcript with speaker names" width="880">
+</p>
 
-- `levels.me` / `levels.others`: `peakDb`, `rmsDb`, `silentPct`, `longestSilentS`
-- `chunks`: `received`, `written`, `missing`, `duplicates`, `outOfOrder`, `writeErrors`, `gaps`
-- `restarts`, `startAttempts`, `watchdog` (events with `kind`, `at_s`, `detail`), `sources`, `remote`
+Off by default. Turn on **Transcribe recordings** in Settings and enter your own [AssemblyAI](https://www.assemblyai.com) API key. After each automatic recording the audio is sent to AssemblyAI, and a Markdown transcript with speaker names is saved next to the recording. Names are worked out on your computer from the two channels, the participants on the page and the caption timeline. Set **Your name in transcripts** to your name as Meet shows it. Manual video recordings are not transcribed.
 
-### Watchdog
+## Consent and privacy
+
+Tell all participants that you record. In many countries the law requires their consent, and automatic recording posts nothing in the call for you. On a work or school account, follow your organisation's policy.
+
+Meet Recorder makes no network requests unless you turn on transcripts: no server, no analytics, no account. With transcripts on, the audio of each automatic recording, and nothing else, goes to `api.assemblyai.com` under your own key. Full text: [PRIVACY.md](PRIVACY.md).
+
+## Details
+
+<details>
+<summary>Limits</summary>
+
+- Google Meet only, desktop Chrome (other Chromium browsers probably work, not tested).
+- Automatic mode records audio only. Video needs the Start button.
+- The recorder depends on how the Meet page is built, which is not a public API. If Google changes it, automatic start or speaker names can stop working until an update; the manual recording does not depend on it. Call detection is checked with the English, Ukrainian and Russian Meet interface and falls back to the hang-up icon in other languages.
+- People who never appear on screen in a large call can be missing from `participants`.
+- WebM (Opus). Convert with `ffmpeg -i call.webm call.mp3` if you need another format.
+
+</details>
+
+<details>
+<summary>What happens when a recording breaks (watchdog)</summary>
 
 | Problem | What happens |
 |---|---|
@@ -65,28 +96,21 @@ Chrome 116 or later. Reload an open Meet tab after installing or updating.
 
 Every problem shows a red banner at the top of the Meet tab, a Chrome notification and a red `!` on the toolbar icon, and is written into `health.watchdog`. The microphone channel is never judged: being muted is normal.
 
-## Transcripts
+</details>
 
-<p align="center">
-  <img src="docs/demo-transcript.gif" alt="Demo: turn on transcripts in Settings, get a Markdown transcript with speaker names" width="880">
-</p>
+<details>
+<summary>The <code>.json</code> next to each recording</summary>
 
-Optional transcription via AssemblyAI is **off by default**. To turn it on, open Settings → **Transcripts**, enable **Transcribe recordings** (which asks Chrome for optional access to `https://api.assemblyai.com/*`), and enter your own AssemblyAI API key.
+`title`, `meetingCode`, `durationMs`, `file`, `startedAt`, `startedAtIso`, `endReason`, `extensionVersion`, `participants` (`name`, `first_s`, `last_s`), `turns` (who spoke, from when to when) and `health`:
 
-- After each automatic audio recording finishes, the audio is uploaded to AssemblyAI with multichannel speaker diarization. Manual video recordings are not transcribed.
-- Speaker names are resolved locally from the stereo channel split (left channel = **Your name in transcripts**, default `Me`), the participants seen on the Meet page, and the caption speaking timeline. The `.json` sidecar is never uploaded.
-- The finished transcript is saved as `<recording base name without -audio>.md` in your **Transcripts folder** (or the recording's folder if left blank), and a Chrome notification tells you when it is saved or if it fails.
-- Leave **Language** blank for automatic language detection, or enter a language code (such as `en` or `uk`).
+- `levels.me` / `levels.others`: `peakDb`, `rmsDb`, `silentPct`, `longestSilentS`
+- `chunks`: `received`, `written`, `missing`, `duplicates`, `outOfOrder`, `writeErrors`, `gaps`
+- `restarts`, `startAttempts`, `watchdog` (events with `kind`, `at_s`, `detail`), `sources`, `remote`
 
-## Before you record
+</details>
 
-Tell all participants that you record. In many countries the law requires their consent, and automatic recording does not post anything in the call for you. On a managed work or school account, follow your organisation's recording policy. You can turn automatic recording off in Settings and record only by hand.
-
-## Privacy
-
-Meet Recorder makes **no network requests** unless you turn on **Transcribe recordings** in Settings: no server, no analytics, no account. When transcription is on, the audio of each automatic recording — and nothing else — goes to `api.assemblyai.com` under your own API key, and AssemblyAI's terms apply. Full text: [PRIVACY.md](PRIVACY.md).
-
-## Permissions
+<details>
+<summary>Permissions</summary>
 
 | Permission | Why |
 |---|---|
@@ -101,15 +125,10 @@ Meet Recorder makes **no network requests** unless you turn on **Transcribe reco
 
 Chrome shows the install warning "Read and change all your data on all websites". `tabCapture` causes it for every extension that can capture a tab. Meet Recorder runs only on `meet.google.com`.
 
-## Limits
+</details>
 
-- Google Meet only, desktop Chrome (other Chromium browsers probably work, not tested).
-- Automatic mode records audio only. Video needs the Start button.
-- The recorder depends on how the Meet page is built, which is not a public API. If Google changes it, automatic start or speaker names can stop working until an update; the manual recording does not depend on it. Call detection is checked with the English, Ukrainian and Russian Meet interface and falls back to the hang-up icon in other languages.
-- People who never appear on screen in a large call can be missing from `participants`.
-- WebM (Opus). Convert with `ffmpeg -i call.webm call.mp3` if you need another format.
-
-## Development
+<details>
+<summary>Development</summary>
 
 No build step and no runtime dependencies: `extension/` is what Chrome loads.
 
@@ -123,6 +142,8 @@ npm run package          # dist/meet-recorder-<version>.zip
 The end-to-end test serves a fake Meet page (440 Hz "me", 880 Hz "others") and checks automatic start and stop, the channel split, and that the watchdog catches dropped chunks, an unanswered start and a silent channel. Design sources and generators are in `design/`.
 
 `extras/name-calls/` is an optional Python script that renames recordings after the matching Google Calendar event.
+
+</details>
 
 ## Credits and licence
 
