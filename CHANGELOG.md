@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Renamed from Meet Recorder to Earwitness: the extension name, the logo, the repository (`ickweb3/earwitness`; the old address redirects) and the package file. Settings, the `MeetRec` folder and recordings are unchanged.
+
 ## 1.2.0
 
 - Optional AssemblyAI transcription (off by default): uploads automatic audio recordings under your own API key, names speakers locally using the stereo channel split and Meet participant/caption timeline, and saves a `.md` transcript.

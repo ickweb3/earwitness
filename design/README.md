@@ -1,6 +1,6 @@
 # Design
 
-Sources and generators for the Meet Recorder UI. The files Chrome loads are in `extension/`; after a change here, copy the template and stylesheets to `extension/src/` and the PNGs to `extension/icons/`.
+Sources and generators for the Earwitness UI. The files Chrome loads are in `extension/`; after a change here, copy the template and stylesheets to `extension/src/` and the PNGs to `extension/icons/`.
 
 | Path | What |
 |---|---|

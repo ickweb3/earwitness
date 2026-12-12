@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.png" alt="Meet Recorder: your Meet calls, recorded by themselves" width="880">
+  <img src="docs/hero.png" alt="Earwitness: your Meet calls, recorded by themselves" width="880">
 </p>
 
 <p align="center"><strong>Records your Google Meet™ calls to a local audio file, on its own.</strong><br>
@@ -10,7 +10,7 @@ No bot in the call, no click, no account. Nothing leaves your computer unless yo
 </p>
 
 
-Meet Recorder is a Chrome extension. You join a call and it starts recording; you leave and a `.webm` audio file is in `Downloads/MeetRec/`, with a `.json` that says who spoke when. It is free, it needs no account, and nothing leaves your computer unless you turn on transcripts.
+Earwitness is a Chrome extension. You join a call and it starts recording; you leave and a `.webm` audio file is in `Downloads/MeetRec/`, with a `.json` that says who spoke when. It is free, it needs no account, and nothing leaves your computer unless you turn on transcripts.
 
 ## How it compares
 
@@ -18,7 +18,7 @@ Meet Recorder is a Chrome extension. You join a call and it starts recording; yo
 
 | | Price | Bot joins the call | Audio file on your disk | Limits |
 |---|---|---|---|---|
-| **Meet Recorder** | free, open source | no | yes, stereo `.webm` | none |
+| **Earwitness** | free, open source | no | yes, stereo `.webm` | none |
 | [Fireflies](https://fireflies.ai/pricing) | free plan; Pro $10 a seat per month billed yearly ($18 monthly) | yes, by default | no, kept in their cloud | free: 400 minutes of storage per team; 2 hours per meeting |
 | [Otter](https://otter.ai/pricing) | free plan; Pro $8.33 a user per month billed yearly ($16.99 monthly) | yes | no, kept in their cloud | free: 300 minutes a month, 30 minutes per conversation; Pro: 1,200 minutes, 90 per meeting |
 | [tl;dv](https://tldv.io/app/pricing/) | free plan; Pro $18 a seat per month billed yearly ($29 monthly) | yes, by default | no, kept in their cloud | free: AI notes on the first 10 meetings, recordings kept 3 months; 3 hours per recording |
@@ -26,13 +26,13 @@ Meet Recorder is a Chrome extension. You join a call and it starts recording; yo
 | [Tactiq](https://tactiq.io/buy) | free plan; Pro $8 a user per month | no | no audio at all, text only | free: 5 AI credits a month |
 | [Granola](https://www.granola.ai/pricing) | free plan; Business $14 a user per month | no | no audio at all, text only | free: 30 days of history |
 
-Prices and limits are from the vendors' pricing and help pages, December 2026. These services also write summaries, search across meetings and push notes into a CRM; Meet Recorder does none of that. It gives you the recording and, if you want, a transcript. A transcript costs what AssemblyAI charges your own key, about $0.46 per hour of call at their list price (a stereo file is billed as two channels).
+Prices and limits are from the vendors' pricing and help pages, December 2026. These services also write summaries, search across meetings and push notes into a CRM; Earwitness does none of that. It gives you the recording and, if you want, a transcript. A transcript costs what AssemblyAI charges your own key, about $0.46 per hour of call at their list price (a stereo file is billed as two channels).
 
-The numbers from my first 16 recorded calls (disk use, transcript cost) and the pipeline I run around the recorder are in the write-up: [Free Fireflies alternative: an open-source Google Meet recorder](https://www.ickweb3.com/blog/google-meet-recorder).
+Earwitness was formerly Meet Recorder. The numbers from my first 16 recorded calls (disk use, transcript cost) and the pipeline I run around it are in [the write-up on ickweb3.com](https://www.ickweb3.com/blog/google-meet-recorder).
 
 ### With open-source recorders
 
-Open-source Meet recorders are built on `chrome.tabCapture`, and Chrome gives a tab stream only after you click the extension on that tab, so a forgotten click is a lost call. Meet Recorder records inside the Meet page, so it needs no click. It also:
+Open-source recorders for Meet are built on `chrome.tabCapture`, and Chrome gives a tab stream only after you click the extension on that tab, so a forgotten click is a lost call. Earwitness records inside the Meet page, so it needs no click. It also:
 
 - puts you and everyone else on separate channels (left = you, right = the others);
 - takes your voice from the track Meet actually sends, so muted in Meet is silent in the file, with no microphone permission;
@@ -44,7 +44,7 @@ Open-source Meet recorders are built on `chrome.tabCapture`, and Chrome gives a 
 1. Download or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension/` folder.
-4. Pin Meet Recorder in the toolbar (puzzle icon → pin).
+4. Pin Earwitness in the toolbar (puzzle icon → pin).
 
 Chrome 116 or later. Reload an open Meet tab after installing or updating.
 
@@ -68,7 +68,7 @@ Off by default. Turn on **Transcribe recordings** in Settings and enter your own
 
 Tell all participants that you record. In many countries the law requires their consent, and automatic recording posts nothing in the call for you. On a work or school account, follow your organisation's policy.
 
-Meet Recorder makes no network requests unless you turn on transcripts: no server, no analytics, no account. With transcripts on, the audio of each automatic recording, and nothing else, goes to `api.assemblyai.com` under your own key. Full text: [PRIVACY.md](PRIVACY.md).
+Earwitness makes no network requests unless you turn on transcripts: no server, no analytics, no account. With transcripts on, the audio of each automatic recording, and nothing else, goes to `api.assemblyai.com` under your own key. Full text: [PRIVACY.md](PRIVACY.md).
 
 ## Details
 
@@ -125,7 +125,7 @@ Every problem shows a red banner at the top of the Meet tab, a Chrome notificati
 | `notifications` | Tells you when a recording has a problem, or when an optional transcript is saved or fails. |
 | `tabCapture`, `activeTab`, `scripting` | Only for the manual video recording: capture the tab after your click, read the window size, post your chat notice. |
 
-Chrome shows the install warning "Read and change all your data on all websites". `tabCapture` causes it for every extension that can capture a tab. Meet Recorder runs only on `meet.google.com`.
+Chrome shows the install warning "Read and change all your data on all websites". `tabCapture` causes it for every extension that can capture a tab. Earwitness runs only on `meet.google.com`.
 
 </details>
 
@@ -138,7 +138,7 @@ No build step and no runtime dependencies: `extension/` is what Chrome loads.
 npm test                 # unit tests, no browser
 npm i && npx playwright install chromium
 npm run test:e2e         # fake Meet page: happy paths and three failure modes
-npm run package          # dist/meet-recorder-<version>.zip
+npm run package          # dist/earwitness-<version>.zip
 ```
 
 The end-to-end test serves a fake Meet page (440 Hz "me", 880 Hz "others") and checks automatic start and stop, the channel split, and that the watchdog catches dropped chunks, an unanswered start and a silent channel. Design sources and generators are in `design/`.
@@ -149,6 +149,6 @@ The end-to-end test serves a fake Meet page (440 Hz "me", 880 Hz "others") and c
 
 ## Credits and licence
 
-Meet Recorder is a fork of [OwnTape](https://github.com/AlexJoom/OwnTape) (MIT), which gave it the crash-safe file writer, the manual tab recording and the popup. The sender-track hook in `extension/src/page-hook.js` is adapted from [mova-flow-meet-recorder](https://github.com/f3an/mova-flow-meet-recorder) (Apache-2.0). See [LICENSE](LICENSE), [LICENSE-APACHE-mova-flow](LICENSE-APACHE-mova-flow) and [NOTICE](NOTICE).
+Earwitness is a fork of [OwnTape](https://github.com/AlexJoom/OwnTape) (MIT), which gave it the crash-safe file writer, the manual tab recording and the popup. The sender-track hook in `extension/src/page-hook.js` is adapted from [mova-flow-meet-recorder](https://github.com/f3an/mova-flow-meet-recorder) (Apache-2.0). See [LICENSE](LICENSE), [LICENSE-APACHE-mova-flow](LICENSE-APACHE-mova-flow) and [NOTICE](NOTICE).
 
-Google Meet is a trademark of Google LLC. Meet Recorder is not affiliated with or endorsed by Google.
+Google Meet is a trademark of Google LLC. Earwitness is not affiliated with or endorsed by Google.

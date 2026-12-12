@@ -1,6 +1,6 @@
 // Discoverability helper shared by the popup and the welcome page.
 
-/** True when the Meet Recorder icon is pinned to the toolbar; null if unknown. */
+/** True when the Earwitness icon is pinned to the toolbar; null if unknown. */
 export async function isPinned() {
   try {
     return Boolean((await chrome.action.getUserSettings()).isOnToolbar);

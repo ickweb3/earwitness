@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Meet Recorder — first-run page. Open it from the service worker on
+  Earwitness — first-run page. Open it from the service worker on
   chrome.runtime.onInstalled (reason === "install").
   - Static. Optional JS hook: #btn-mic opens mic-permission.html.
   - Name only in <title> and .js-app-name.
@@ -11,7 +11,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome – Meet Recorder</title>
+  <title>Welcome – Earwitness</title>
   <link rel="stylesheet" href="pages.css">
   <script src="welcome.js" type="module"></script>
 </head>
@@ -20,7 +20,7 @@
   <div class="brand">
     <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
     <div>
-      <p class="brand__name js-app-name">Meet Recorder</p>
+      <p class="brand__name js-app-name">Earwitness</p>
       <p class="brand__tag">Local recorder for Google Meet™</p>
     </div>
   </div>
@@ -44,7 +44,7 @@
       <span class="step__num" aria-hidden="true">2</span>
       <h2>Click the icon</h2>
       <!-- #pin-hint: hide it when the icon is pinned (chrome.action.getUserSettings().isOnToolbar). -->
-      <p>Click the <span class="js-app-name">Meet Recorder</span> icon in the toolbar.<span id="pin-hint"> Do not see it? Click the <strong>puzzle piece</strong>, then <strong>pin</strong> it.</span></p>
+      <p>Click the <span class="js-app-name">Earwitness</span> icon in the toolbar.<span id="pin-hint"> Do not see it? Click the <strong>puzzle piece</strong>, then <strong>pin</strong> it.</span></p>
     </li>
     <li class="step">
       <div class="step__art" aria-hidden="true">
@@ -68,7 +68,7 @@
   <div class="card">
     <h2>Good to know</h2>
     <ul class="facts">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>When the recording starts, Meet Recorder can <strong>post a notice in the call chat</strong>, so the participants know. You can edit the text or turn it off. Also say it aloud: not everyone reads the chat.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>When the recording starts, Earwitness can <strong>post a notice in the call chat</strong>, so the participants know. You can edit the text or turn it off. Also say it aloud: not everyone reads the chat.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Recordings go to your <strong>Downloads</strong> folder as <strong>.webm</strong> video files. VLC, Chrome and most video players open them.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keep the Meet tab open while you record. If you close it, the recording stops and the part so far is saved.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing leaves your computer. The code is open: you can check it.</span></li>
@@ -77,9 +77,9 @@
 
   <footer class="footer">
     <span>Free and open source (MIT)</span>
-    <a href="https://github.com/ickweb3/meet-recorder" id="link-source">Source code</a>
-    <a href="https://github.com/ickweb3/meet-recorder/blob/main/PRIVACY.md" id="link-privacy">Privacy</a>
-    <span>Google Meet is a trademark of Google LLC. Meet Recorder is an independent project, not made or endorsed by Google.</span>
+    <a href="https://github.com/ickweb3/earwitness" id="link-source">Source code</a>
+    <a href="https://github.com/ickweb3/earwitness/blob/main/PRIVACY.md" id="link-privacy">Privacy</a>
+    <span>Google Meet is a trademark of Google LLC. Earwitness is an independent project, not made or endorsed by Google.</span>
   </footer>
 </main>
 </body>

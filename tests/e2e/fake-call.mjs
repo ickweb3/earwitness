@@ -89,7 +89,7 @@ await ctx.route('https://meet.google.com/**', (route) => route.fulfill({ status:
 let [sw] = ctx.serviceWorkers();
 if (!sw) sw = await ctx.waitForEvent('serviceworker');
 const page = await ctx.newPage();
-page.on('console', (m) => { if (m.text().includes('meet-recorder')) console.log('page:', m.text()); });
+page.on('console', (m) => { if (m.text().includes('earwitness')) console.log('page:', m.text()); });
 const t0 = Date.now();
 await page.goto('https://meet.google.com/abc-defg-hij');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

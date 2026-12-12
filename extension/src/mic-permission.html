@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Meet Recorder — microphone permission page (opened from the popup:
+  Earwitness — microphone permission page (opened from the popup:
   "Allow microphone", or on first use of the mic toggle).
   - mic-permission.js: on #btn-allow click → navigator.mediaDevices.getUserMedia({audio:true}),
     stop the tracks at once, then show ONE status panel:
@@ -16,7 +16,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Allow microphone – Meet Recorder</title>
+  <title>Allow microphone – Earwitness</title>
   <link rel="stylesheet" href="pages.css">
   <script src="mic-permission.js" type="module"></script>
 </head>
@@ -25,7 +25,7 @@
   <div class="brand">
     <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
     <div>
-      <p class="brand__name js-app-name">Meet Recorder</p>
+      <p class="brand__name js-app-name">Earwitness</p>
       <p class="brand__tag">Local recorder for Google Meet™</p>
     </div>
   </div>
@@ -75,18 +75,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
         <div>
           <h2 id="err-title">The microphone is blocked</h2>
-          <p id="err-text">Chrome blocks the microphone for Meet Recorder. Allow it in the Chrome settings, then try again.</p>
+          <p id="err-text">Chrome blocks the microphone for Earwitness. Allow it in the Chrome settings, then try again.</p>
           <ol class="how" id="err-steps">
             <li>Click <strong>Open microphone settings</strong>.</li>
             <li>Next to <strong>Microphone</strong>, select <strong>Allow</strong>.</li>
-            <li>Come back to this tab. <span class="js-app-name">Meet Recorder</span> tries again by itself. If nothing happens, click <strong>Try again</strong>.</li>
+            <li>Come back to this tab. <span class="js-app-name">Earwitness</span> tries again by itself. If nothing happens, click <strong>Try again</strong>.</li>
           </ol>
           <!-- Only for kind "refused". Hide #err-steps and #btn-retry; show #btn-extensions. -->
           <p class="note" id="err-reset-note" hidden><strong>Do this when you do not record.</strong> The reload stops a recording that runs now.</p>
           <ol class="how" id="err-steps-reset" hidden>
             <li>Click <strong>Open microphone settings</strong>, then click <strong>Reset permissions</strong>.</li>
-            <li>Click <strong>Open the extensions page</strong>. Find <strong class="js-app-name">Meet Recorder</strong> and click its reload icon <span aria-hidden="true">(↻)</span>. This tab closes.</li>
-            <li>Click the <span class="js-app-name">Meet Recorder</span> icon in the toolbar, then click <strong>Allow microphone</strong>. When Chrome asks, click <strong>Allow</strong>.</li>
+            <li>Click <strong>Open the extensions page</strong>. Find <strong class="js-app-name">Earwitness</strong> and click its reload icon <span aria-hidden="true">(↻)</span>. This tab closes.</li>
+            <li>Click the <span class="js-app-name">Earwitness</span> icon in the toolbar, then click <strong>Allow microphone</strong>. When Chrome asks, click <strong>Allow</strong>.</li>
           </ol>
           <!-- One line per OS. JS: chrome.runtime.getPlatformInfo() → os ("mac" | "win" | "linux" | "cros");
                hide the other lines. Without JS, all lines show. -->
@@ -101,7 +101,7 @@
             <button class="btn btn--secondary" id="btn-retry" type="button">Try again</button>
             <button class="btn btn--secondary" id="btn-extensions" type="button" hidden>Open the extensions page</button>
           </div>
-          <p class="note">Or record without your voice: turn off <strong>Include my microphone</strong> in <span class="js-app-name">Meet Recorder</span>.</p>
+          <p class="note">Or record without your voice: turn off <strong>Include my microphone</strong> in <span class="js-app-name">Earwitness</span>.</p>
         </div>
       </div>
     </div>
@@ -118,8 +118,8 @@
 
   <footer class="footer">
     <span>Free and open source (MIT)</span>
-    <a href="https://github.com/ickweb3/meet-recorder" id="link-source">Source code</a>
-    <a href="https://github.com/ickweb3/meet-recorder/blob/main/PRIVACY.md" id="link-privacy">Privacy</a>
+    <a href="https://github.com/ickweb3/earwitness" id="link-source">Source code</a>
+    <a href="https://github.com/ickweb3/earwitness/blob/main/PRIVACY.md" id="link-privacy">Privacy</a>
   </footer>
 </main>
 </body>

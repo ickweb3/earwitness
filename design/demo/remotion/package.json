@@ -1,7 +1,7 @@
 {
-  "name": "meet-recorder-demo",
+  "name": "earwitness-demo",
   "version": "1.0.0",
-  "description": "README visuals of Meet Recorder (Remotion)",
+  "description": "README visuals of Earwitness (Remotion)",
   "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"

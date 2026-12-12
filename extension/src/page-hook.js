@@ -18,7 +18,7 @@
 //
 // "Me" follows the sender track: addTrack / addTransceiver / replaceTrack
 // patches plus a getSenders() sweep. This part is adapted from callAudioHook.ts
-// of f3an/mova-flow-meet-recorder (Apache-2.0, see LICENSE-APACHE-mova-flow and
+// of the mova-flow project by f3an (Apache-2.0, see LICENSE-APACHE-mova-flow and
 // NOTICE); this file is a modified version of that work.
 //
 // Talks to the isolated content script (meet-auto.js) over window.postMessage:
@@ -55,7 +55,7 @@
   let silenceAlarmMs = 180_000; // "others" silent this long while remote audio is live
   const test = { dropChunks: false, ignoreStarts: 0 }; // fault injection, see the 'test' message
 
-  const log = (...a) => console.debug('[meet-recorder]', ...a);
+  const log = (...a) => console.debug('[earwitness]', ...a);
   const post = (m, transfer = []) => window.postMessage({ source: TO_EXT, ...m }, location.origin, transfer);
 
   const nativeConnect = AudioNode.prototype.connect;

@@ -2,7 +2,7 @@
 
 | File | Use |
 |---|---|
-| `lockup-light.svg` / `lockup-dark.svg` | Primary logo: mark + "Meet Recorder". README header, store. |
+| `lockup-light.svg` / `lockup-dark.svg` | Primary logo: mark + "Earwitness". README header, store. |
 | `wordmark-light.svg` / `wordmark-dark.svg` | Wordmark only. Use at 24 px height or more. |
 | `build-wordmark.py` | Regenerates the four SVGs. |
 

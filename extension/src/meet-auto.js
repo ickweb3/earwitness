@@ -146,7 +146,7 @@
       document.body.appendChild(el);
     }
     el.dataset.kinds = [...alerts.keys()].join(' ');
-    el.firstChild.textContent = `Meet Recorder: ${[...alerts.values()].join(' ')}`;
+    el.firstChild.textContent = `Earwitness: ${[...alerts.values()].join(' ')}`;
   }
 
   /** Makes a problem visible: banner here, notification + toolbar icon from the service worker. */
@@ -172,7 +172,7 @@
     const ev = { kind, at: Date.now(), at_s: s?.startedAt ? Math.round((Date.now() - s.startedAt) / 1000) : null };
     if (detail) ev.detail = String(detail).slice(0, 200);
     (s ? s.events : call.pendingEvents).push(ev);
-    console.warn('[meet-recorder] watchdog:', kind, detail || '');
+    console.warn('[earwitness] watchdog:', kind, detail || '');
   }
 
   function scheduleRetry() {
@@ -230,7 +230,7 @@
       toPage('start');
     } catch (err) {
       if (isOrphanError(err)) return becameOrphan();
-      console.warn('[meet-recorder] could not start:', err);
+      console.warn('[earwitness] could not start:', err);
       call.startFailures += 1;
       note('start-failed', err?.message || err);
       scheduleRetry();
@@ -363,10 +363,10 @@
     } else if (m.type === 'dead' && s) {
       // The recorder died mid-call: close this file; the tick starts a new one
       // (at once the first time, then with backoff).
-      console.warn('[meet-recorder] recorder died:', m.reason);
+      console.warn('[earwitness] recorder died:', m.reason);
       fail('recorder-died', `the recorder stopped (${String(m.reason).slice(0, 80)}).`);
     } else if (m.type === 'status') {
-      console.info('[meet-recorder] status', m);
+      console.info('[earwitness] status', m);
     }
   });
 

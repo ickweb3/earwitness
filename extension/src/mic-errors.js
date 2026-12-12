@@ -62,7 +62,7 @@ export function micErrorDetail(err) {
 export const MIC_TEXTS = {
   blocked: {
     title: 'The microphone is blocked',
-    text: 'Chrome blocks the microphone for Meet Recorder. Allow it in the Chrome settings, then try again.',
+    text: 'Chrome blocks the microphone for Earwitness. Allow it in the Chrome settings, then try again.',
   },
   dismissed: {
     title: 'Chrome did not get an answer',
@@ -70,11 +70,11 @@ export const MIC_TEXTS = {
   },
   'not-asked': {
     title: 'Chrome stopped asking for the microphone',
-    text: 'The question was closed several times, so Chrome now blocks it automatically. Allow the microphone in the settings of Meet Recorder, then come back to this tab.',
+    text: 'The question was closed several times, so Chrome now blocks it automatically. Allow the microphone in the settings of Earwitness, then come back to this tab.',
   },
   refused: {
-    title: 'Chrome did not give the microphone to Meet Recorder',
-    text: 'Chrome says that the microphone is allowed, but it did not give it to Meet Recorder. Reset the permission and reload Meet Recorder. Follow the steps below.',
+    title: 'Chrome did not give the microphone to Earwitness',
+    text: 'Chrome says that the microphone is allowed, but it did not give it to Earwitness. Reset the permission and reload Earwitness. Follow the steps below.',
   },
   'no-device': {
     title: 'No microphone found',

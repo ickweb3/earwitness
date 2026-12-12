@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // ---- Change the name here only ----
-const NAME = 'Meet Recorder';
+const NAME = 'Earwitness';
 const TAGLINE = 'Local recorder for Google Meet™';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,7 +24,7 @@ mkdirSync(tmp, { recursive: true });
 const popupCss = readFileSync(join(here, '../popup/popup.css'), 'utf8');
 const popupSrc = readFileSync(join(here, '../popup/popup.html'), 'utf8');
 const pick = (re) => popupSrc.match(re)[0];
-const header = pick(/<header class="mr-header">[\s\S]*?<\/header>/).replace('Meet Recorder', NAME);
+const header = pick(/<header class="mr-header">[\s\S]*?<\/header>/).replace('Earwitness', NAME);
 const footer = pick(/<footer class="mr-footer">[\s\S]*?<\/footer>/);
 const state = (n) => pick(new RegExp(`<section class="mr-state" data-state="${n}"[\\s\\S]*?<\\/section>`)).replace(' hidden>', '>');
 // Recording: show the "notice posted" line (the consent aid), as the real UI does after a verified post.
@@ -56,7 +56,7 @@ const SHOTS = [
   { n: 1, title: 'One click to record.', sub: 'Join your call, click the icon, press Start. Video and all voices go into one file.', state: 'ready',
     ph: 'Real capture: staged Meet call (test accounts) with the popup open in the Ready state.' },
   { n: 2, title: 'It tells the participants for you.', sub: 'When the recording starts, a notice goes into the call chat. You can edit the text. Say it aloud too.', state: 'recording', focus: 'notice',
-    ph: 'Real capture: staged call, Meet chat panel open with the Meet Recorder notice in it; popup shows “Notice posted in the chat”.' },
+    ph: 'Real capture: staged call, Meet chat panel open with the Earwitness notice in it; popup shows “Notice posted in the chat”.' },
   { n: 3, title: 'See that it records.', sub: 'A clear timer, a red toolbar icon, and one Stop button. You can close the popup — the recording continues.', state: 'recording',
     ph: 'Real capture: staged call, popup in the Recording state, red toolbar icon visible.' },
   { n: 4, title: 'A normal video file on your computer.', sub: 'A .webm file in your Downloads folder. It plays in Chrome, Firefox and VLC.', state: 'saved',

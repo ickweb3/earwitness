@@ -1,12 +1,12 @@
 // Single place for product-level settings. The product name also appears in
 // manifest.json ("name", "short_name", "action.default_title") and in the
 // <title> of the HTML pages; keep them in sync.
-export const PRODUCT_NAME = 'Meet Recorder';
+export const PRODUCT_NAME = 'Earwitness';
 // Every file goes to this subfolder of the Chrome download folder by default.
 export const DOWNLOAD_SUBFOLDER = 'MeetRec';
 export const DEFAULT_OWNER_NAME = 'Me';
 export const ASSEMBLYAI_ORIGIN = 'https://api.assemblyai.com/*';
-export const REPO_URL = 'https://github.com/ickweb3/meet-recorder';
+export const REPO_URL = 'https://github.com/ickweb3/earwitness';
 
 // Consent aid: default chat notice. The user can edit it (max 500 characters).
 export const NOTICE_DEFAULT_TEXT = `I am recording this call with ${PRODUCT_NAME}. Tell me if you do not agree.`;

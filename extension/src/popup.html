@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Meet Recorder — production popup template.
+  Earwitness — production popup template.
   ------------------------------------------------------------------
   Copy this file to the extension as popup.html (with popup.css).
   - Every state is a <section data-state="…" hidden>. popup.js shows
@@ -16,7 +16,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=340">
-  <title>Meet Recorder</title>
+  <title>Earwitness</title>
   <link rel="stylesheet" href="popup.css">
   <script src="popup.js" type="module"></script>
 </head>
@@ -25,7 +25,7 @@
 
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text">100% local</span>
@@ -115,7 +115,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle" aria-describedby="notice-hint" checked>
         </div>
@@ -346,7 +346,7 @@
           <label class="mr-label" for="notice-text">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts">
@@ -402,13 +402,13 @@
          #pin-hint: only when chrome.action.getUserSettings().isOnToolbar is false.
          (No keyboard shortcut: cancelled by the user.) -->
     <div class="mr-tips" id="tips" hidden>
-      <p class="mr-tip" id="pin-hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div>
   </main>
 
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help" target="_blank" rel="noopener">Help</a>
   </footer>
 </div>
 </body>

@@ -75,7 +75,7 @@ const variants = [
     id: 'recording-two-warnings', label: '4e · Recording, microphone refused AND notice not posted (hint text hides)',
     html: section('recording').replace('data-notice="failed" role="alert" hidden', 'data-notice="failed" role="alert"')
       .replace('id="mic-warning" role="alert" hidden', 'id="mic-warning" role="alert"')
-      .replace(/(id="mic-warning-title">)[^<]*/, '$1Chrome did not give the microphone to Meet Recorder.')
+      .replace(/(id="mic-warning-title">)[^<]*/, '$1Chrome did not give the microphone to Earwitness.')
       .replace(/(id="mic-warning-detail">)[^<]*/, '$1NotAllowedError: Permission denied (state: granted)')
       .replace('<span id="mic-chip-text">Mic on</span>', '<span id="mic-chip-text">Mic off</span>')
       .replace('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/>'),
@@ -89,7 +89,7 @@ const variants = [
     id: 'recording-three-warnings', label: '4g · Recording, all three: notice not posted, microphone refused, picture slow',
     html: section('recording').replace('data-notice="failed" role="alert" hidden', 'data-notice="failed" role="alert"')
       .replace('id="mic-warning" role="alert" hidden', 'id="mic-warning" role="alert"')
-      .replace(/(id="mic-warning-title">)[^<]*/, '$1Chrome did not give the microphone to Meet Recorder.')
+      .replace(/(id="mic-warning-title">)[^<]*/, '$1Chrome did not give the microphone to Earwitness.')
       .replace(/(id="mic-warning-detail">)[^<]*/, '$1NotAllowedError: Permission denied (state: granted)')
       .replace('<span id="mic-chip-text">Mic on</span>', '<span id="mic-chip-text">Mic off</span>')
       .replace('id="video-warning" role="status" hidden', 'id="video-warning" role="status"'),
@@ -154,7 +154,7 @@ const variants = [
   },
   {
     id: 'error-generic', label: '7f · Error: something went wrong (generic)',
-    html: errorVariant('Something went wrong', 'Meet Recorder could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.', 'OK', null, 'Error: Offscreen document is not available.'),
+    html: errorVariant('Something went wrong', 'Earwitness could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.', 'OK', null, 'Error: Offscreen document is not available.'),
   },
   {
     id: 'recovery-ready', label: '8 · Ready + recovery card (target card hides to save space)',
@@ -205,7 +205,7 @@ const out = `<!doctype html>
 </head>
 <body class="pv">
 <header class="pv-head">
-  <h1>Meet Recorder — popup states</h1>
+  <h1>Earwitness — popup states</h1>
   <p>Visual spec. Width 340&nbsp;px. Each state shows the light and the dark theme. Copy markup from <code>popup.html</code>, styles from <code>popup.css</code>.</p>
   <nav aria-label="States"><ul>${variants.map((v) => `<li><a href="#${v.id}">${v.label}</a></li>`).join('')}</ul></nav>
 </header>

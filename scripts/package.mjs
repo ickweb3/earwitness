@@ -1,5 +1,5 @@
 // Builds the Chrome Web Store ZIP from extension/ only:
-//   npm run package  ->  dist/meet-recorder-<version>.zip
+//   npm run package  ->  dist/earwitness-<version>.zip
 // No dependencies. Skips dotfiles. Fails if a file that the manifest names is
 // missing, or if a file in the ZIP is not one that the extension can use.
 import { createHash } from 'node:crypto';
@@ -99,7 +99,7 @@ end.writeUInt32LE(offset, 16);
 const zip = Buffer.concat([...locals, ...centrals, end]);
 const outDir = join(root, 'dist');
 mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, `meet-recorder-${manifest.version}.zip`);
+const outFile = join(outDir, `earwitness-${manifest.version}.zip`);
 writeFileSync(outFile, zip);
 
 const sha = createHash('sha256').update(zip).digest('hex');

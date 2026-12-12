@@ -10,7 +10,7 @@
 </head>
 <body class="pv">
 <header class="pv-head">
-  <h1>Meet Recorder — popup states</h1>
+  <h1>Earwitness — popup states</h1>
   <p>Visual spec. Width 340&nbsp;px. Each state shows the light and the dark theme. Copy markup from <code>popup.html</code>, styles from <code>popup.css</code>.</p>
   <nav aria-label="States"><ul><li><a href="#not-meet">1 · Not on a Meet tab</a></li><li><a href="#ready">2 · Ready (chat notice on)</a></li><li><a href="#ready-nonotice">2c · Ready, chat notice off (long reminder comes back)</a></li><li><a href="#ready-pin">2d · Ready + pin hint (icon not pinned)</a></li><li><a href="#ready-tips-max">2e · Ready, notice off + pin hint (highest idle view)</a></li><li><a href="#starting">3 · Starting</a></li><li><a href="#recording">4 · Recording, notice posted</a></li><li><a href="#recording-pending">4a · Recording, notice being posted</a></li><li><a href="#recording-failed">4c · Recording, notice NOT posted (warning, recording continues)</a></li><li><a href="#recording-nomic">4b · Recording, microphone off, chat notice off</a></li><li><a href="#recording-micfail">4d · Recording, microphone failed (warning, recording continues)</a></li><li><a href="#recording-two-warnings">4e · Recording, microphone refused AND notice not posted (hint text hides)</a></li><li><a href="#recording-slow">4f · Recording, picture updates slowly (info, recording continues)</a></li><li><a href="#recording-three-warnings">4g · Recording, all three: notice not posted, microphone refused, picture slow</a></li><li><a href="#settings">9 · Settings view (from the gear or “Change”)</a></li><li><a href="#settings-two">9b · Settings view, High selected</a></li><li><a href="#settings-folders">9c · Settings view, Folders open</a></li><li><a href="#settings-transcripts-off">9d · Settings view, Transcripts open (off)</a></li><li><a href="#settings-transcripts-on">9e · Settings view, Transcripts open (on)</a></li><li><a href="#saving">5 · Saving, percentage not known yet (moving bar)</a></li><li><a href="#saving-pct">5b · Saving, 45 %</a></li><li><a href="#saved">6 · Saved</a></li><li><a href="#saved-tips">6b · Saved + pin hint</a></li><li><a href="#error-mic">7a · Error: microphone blocked</a></li><li><a href="#error-tab-closed">7b · Error: Meet tab closed during recording</a></li><li><a href="#error-capture">7c · Error: cannot capture the tab (with technical detail)</a></li><li><a href="#error-mic-first">7d · Microphone not allowed yet (first use)</a></li><li><a href="#error-crash">7e · Recording stopped unexpectedly + recovery card</a></li><li><a href="#error-generic">7f · Error: something went wrong (generic)</a></li><li><a href="#recovery-ready">8 · Ready + recovery card (target card hides to save space)</a></li><li><a href="#recovery-two">8b · Not on a Meet tab + 2 unsaved recordings, “Delete” waits for a 2nd click</a></li></ul></nav>
 </header>
@@ -22,7 +22,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-not-meet-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-not-meet-light">100% local</span>
@@ -49,14 +49,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-not-meet-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-not-meet-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-not-meet-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-not-meet-dark">100% local</span>
@@ -83,7 +83,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-not-meet-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-not-meet-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -96,7 +96,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-light">100% local</span>
@@ -132,7 +132,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-light">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-light">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-light">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-light" aria-describedby="notice-hint-ready-light" checked>
         </div>
@@ -156,14 +156,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-dark">100% local</span>
@@ -199,7 +199,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-dark">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-dark">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-dark">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-dark" aria-describedby="notice-hint-ready-dark" checked>
         </div>
@@ -223,7 +223,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -236,7 +236,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-nonotice-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-nonotice-light">100% local</span>
@@ -272,7 +272,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-nonotice-light">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-nonotice-light">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-nonotice-light">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-nonotice-light" aria-describedby="notice-hint-ready-nonotice-light">
         </div>
@@ -296,14 +296,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-nonotice-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-nonotice-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-nonotice-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-nonotice-dark">100% local</span>
@@ -339,7 +339,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-nonotice-dark">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-nonotice-dark">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-nonotice-dark">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-nonotice-dark" aria-describedby="notice-hint-ready-nonotice-dark">
         </div>
@@ -363,7 +363,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-nonotice-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-nonotice-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -376,7 +376,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-pin-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-pin-light">100% local</span>
@@ -412,7 +412,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-pin-light">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-pin-light">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-pin-light">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-pin-light" aria-describedby="notice-hint-ready-pin-light" checked>
         </div>
@@ -434,18 +434,18 @@
         </button>
       </div>
     </section><div class="mr-tips" id="tips-ready-pin-light">
-      <p class="mr-tip" id="pin-hint-ready-pin-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-ready-pin-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-pin-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-pin-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-pin-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-pin-dark">100% local</span>
@@ -481,7 +481,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-pin-dark">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-pin-dark">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-pin-dark">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-pin-dark" aria-describedby="notice-hint-ready-pin-dark" checked>
         </div>
@@ -503,11 +503,11 @@
         </button>
       </div>
     </section><div class="mr-tips" id="tips-ready-pin-dark">
-      <p class="mr-tip" id="pin-hint-ready-pin-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-ready-pin-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-pin-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-pin-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -520,7 +520,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-tips-max-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-tips-max-light">100% local</span>
@@ -556,7 +556,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-tips-max-light">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-tips-max-light">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-tips-max-light">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-tips-max-light" aria-describedby="notice-hint-ready-tips-max-light">
         </div>
@@ -578,18 +578,18 @@
         </button>
       </div>
     </section><div class="mr-tips" id="tips-ready-tips-max-light">
-      <p class="mr-tip" id="pin-hint-ready-tips-max-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-ready-tips-max-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-tips-max-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-tips-max-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-ready-tips-max-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-ready-tips-max-dark">100% local</span>
@@ -625,7 +625,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-ready-tips-max-dark">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-ready-tips-max-dark">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-ready-tips-max-dark">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-ready-tips-max-dark" aria-describedby="notice-hint-ready-tips-max-dark">
         </div>
@@ -647,11 +647,11 @@
         </button>
       </div>
     </section><div class="mr-tips" id="tips-ready-tips-max-dark">
-      <p class="mr-tip" id="pin-hint-ready-tips-max-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-ready-tips-max-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-ready-tips-max-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-ready-tips-max-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -664,7 +664,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-starting-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-starting-light">100% local</span>
@@ -686,14 +686,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-starting-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-starting-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-starting-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-starting-dark">100% local</span>
@@ -715,7 +715,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-starting-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-starting-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -728,7 +728,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-light">100% local</span>
@@ -822,14 +822,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-dark">100% local</span>
@@ -923,7 +923,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -936,7 +936,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-pending-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-pending-light">100% local</span>
@@ -1030,14 +1030,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-pending-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-pending-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-pending-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-pending-dark">100% local</span>
@@ -1131,7 +1131,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-pending-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-pending-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -1144,7 +1144,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-failed-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-failed-light">100% local</span>
@@ -1238,14 +1238,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-failed-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-failed-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-failed-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-failed-dark">100% local</span>
@@ -1339,7 +1339,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-failed-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-failed-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -1352,7 +1352,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-nomic-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-nomic-light">100% local</span>
@@ -1446,14 +1446,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-nomic-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-nomic-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-nomic-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-nomic-dark">100% local</span>
@@ -1547,7 +1547,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-nomic-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-nomic-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -1560,7 +1560,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-micfail-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-micfail-light">100% local</span>
@@ -1654,14 +1654,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-micfail-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-micfail-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-micfail-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-micfail-dark">100% local</span>
@@ -1755,7 +1755,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-micfail-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-micfail-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -1768,7 +1768,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-two-warnings-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-two-warnings-light">100% local</span>
@@ -1829,7 +1829,7 @@
       <div class="mr-callout mr-notice-failed mr-warn" id="mic-warning-recording-two-warnings-light" role="alert">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>
         <div>
-          <p><strong id="mic-warning-title-recording-two-warnings-light">Chrome did not give the microphone to Meet Recorder.</strong> Your voice is not in the recording. The recording continues.</p>
+          <p><strong id="mic-warning-title-recording-two-warnings-light">Chrome did not give the microphone to Earwitness.</strong> Your voice is not in the recording. The recording continues.</p>
           <p class="mr-error-detail" id="mic-warning-detail-recording-two-warnings-light">NotAllowedError: Permission denied (state: granted)</p>
           <!-- #btn-mic-fix opens mic-permission.html in a new tab (the page tells the user to fix it
                after the recording). #btn-mic-copy copies the technical line; label "Copied" for 2 s.
@@ -1862,14 +1862,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-two-warnings-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-two-warnings-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-two-warnings-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-two-warnings-dark">100% local</span>
@@ -1930,7 +1930,7 @@
       <div class="mr-callout mr-notice-failed mr-warn" id="mic-warning-recording-two-warnings-dark" role="alert">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>
         <div>
-          <p><strong id="mic-warning-title-recording-two-warnings-dark">Chrome did not give the microphone to Meet Recorder.</strong> Your voice is not in the recording. The recording continues.</p>
+          <p><strong id="mic-warning-title-recording-two-warnings-dark">Chrome did not give the microphone to Earwitness.</strong> Your voice is not in the recording. The recording continues.</p>
           <p class="mr-error-detail" id="mic-warning-detail-recording-two-warnings-dark">NotAllowedError: Permission denied (state: granted)</p>
           <!-- #btn-mic-fix opens mic-permission.html in a new tab (the page tells the user to fix it
                after the recording). #btn-mic-copy copies the technical line; label "Copied" for 2 s.
@@ -1963,7 +1963,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-two-warnings-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-two-warnings-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -1976,7 +1976,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-slow-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-slow-light">100% local</span>
@@ -2070,14 +2070,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-slow-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-slow-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-slow-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-slow-dark">100% local</span>
@@ -2171,7 +2171,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-slow-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-slow-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -2184,7 +2184,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-three-warnings-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-three-warnings-light">100% local</span>
@@ -2245,7 +2245,7 @@
       <div class="mr-callout mr-notice-failed mr-warn" id="mic-warning-recording-three-warnings-light" role="alert">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>
         <div>
-          <p><strong id="mic-warning-title-recording-three-warnings-light">Chrome did not give the microphone to Meet Recorder.</strong> Your voice is not in the recording. The recording continues.</p>
+          <p><strong id="mic-warning-title-recording-three-warnings-light">Chrome did not give the microphone to Earwitness.</strong> Your voice is not in the recording. The recording continues.</p>
           <p class="mr-error-detail" id="mic-warning-detail-recording-three-warnings-light">NotAllowedError: Permission denied (state: granted)</p>
           <!-- #btn-mic-fix opens mic-permission.html in a new tab (the page tells the user to fix it
                after the recording). #btn-mic-copy copies the technical line; label "Copied" for 2 s.
@@ -2278,14 +2278,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-three-warnings-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-three-warnings-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recording-three-warnings-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recording-three-warnings-dark">100% local</span>
@@ -2346,7 +2346,7 @@
       <div class="mr-callout mr-notice-failed mr-warn" id="mic-warning-recording-three-warnings-dark" role="alert">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>
         <div>
-          <p><strong id="mic-warning-title-recording-three-warnings-dark">Chrome did not give the microphone to Meet Recorder.</strong> Your voice is not in the recording. The recording continues.</p>
+          <p><strong id="mic-warning-title-recording-three-warnings-dark">Chrome did not give the microphone to Earwitness.</strong> Your voice is not in the recording. The recording continues.</p>
           <p class="mr-error-detail" id="mic-warning-detail-recording-three-warnings-dark">NotAllowedError: Permission denied (state: granted)</p>
           <!-- #btn-mic-fix opens mic-permission.html in a new tab (the page tells the user to fix it
                after the recording). #btn-mic-copy copies the technical line; label "Copied" for 2 s.
@@ -2379,7 +2379,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recording-three-warnings-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recording-three-warnings-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -2392,7 +2392,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-light">100% local</span>
@@ -2452,7 +2452,7 @@
           <label class="mr-label" for="notice-text-settings-light">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-light" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-light">
@@ -2504,14 +2504,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-dark">100% local</span>
@@ -2571,7 +2571,7 @@
           <label class="mr-label" for="notice-text-settings-dark">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-dark" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-dark">
@@ -2623,7 +2623,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -2636,7 +2636,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-two-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-two-light">100% local</span>
@@ -2696,7 +2696,7 @@
           <label class="mr-label" for="notice-text-settings-two-light">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-two-light" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-two-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-two-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-two-light">
@@ -2748,14 +2748,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-two-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-two-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-two-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-two-dark">100% local</span>
@@ -2815,7 +2815,7 @@
           <label class="mr-label" for="notice-text-settings-two-dark">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-two-dark" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-two-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-two-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-two-dark">
@@ -2867,7 +2867,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-two-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-two-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -2880,7 +2880,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-folders-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-folders-light">100% local</span>
@@ -2940,7 +2940,7 @@
           <label class="mr-label" for="notice-text-settings-folders-light">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-folders-light" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-folders-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-folders-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-folders-light">
@@ -2992,14 +2992,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-folders-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-folders-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-folders-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-folders-dark">100% local</span>
@@ -3059,7 +3059,7 @@
           <label class="mr-label" for="notice-text-settings-folders-dark">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-folders-dark" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-folders-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-folders-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-folders-dark">
@@ -3111,7 +3111,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-folders-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-folders-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3124,7 +3124,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-transcripts-off-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-transcripts-off-light">100% local</span>
@@ -3184,7 +3184,7 @@
           <label class="mr-label" for="notice-text-settings-transcripts-off-light">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-transcripts-off-light" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-transcripts-off-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-transcripts-off-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-transcripts-off-light" open>
@@ -3236,14 +3236,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-transcripts-off-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-transcripts-off-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-transcripts-off-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-transcripts-off-dark">100% local</span>
@@ -3303,7 +3303,7 @@
           <label class="mr-label" for="notice-text-settings-transcripts-off-dark">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-transcripts-off-dark" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-transcripts-off-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-transcripts-off-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-transcripts-off-dark" open>
@@ -3355,7 +3355,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-transcripts-off-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-transcripts-off-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3368,7 +3368,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-transcripts-on-light" title="Audio is sent to AssemblyAI for transcripts">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-transcripts-on-light">Local + AssemblyAI</span>
@@ -3428,7 +3428,7 @@
           <label class="mr-label" for="notice-text-settings-transcripts-on-light">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-transcripts-on-light" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-transcripts-on-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-transcripts-on-light" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-transcripts-on-light" open>
@@ -3480,14 +3480,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-transcripts-on-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-transcripts-on-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-settings-transcripts-on-dark" title="Audio is sent to AssemblyAI for transcripts">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-settings-transcripts-on-dark">Local + AssemblyAI</span>
@@ -3547,7 +3547,7 @@
           <label class="mr-label" for="notice-text-settings-transcripts-on-dark">Message in the call chat</label>
           <button class="mr-link mr-link--sm" id="btn-notice-reset-settings-transcripts-on-dark" type="button">Reset</button>
         </div>
-        <textarea class="mr-textarea" id="notice-text-settings-transcripts-on-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Meet Recorder. Tell me if you do not agree.</textarea>
+        <textarea class="mr-textarea" id="notice-text-settings-transcripts-on-dark" rows="2" maxlength="500" spellcheck="true">I am recording this call with Earwitness. Tell me if you do not agree.</textarea>
       </div>
 
       <details class="mr-disclosure" id="settings-transcripts-settings-transcripts-on-dark" open>
@@ -3599,7 +3599,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-settings-transcripts-on-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-settings-transcripts-on-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3612,7 +3612,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saving-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saving-light">100% local</span>
@@ -3635,14 +3635,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saving-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saving-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saving-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saving-dark">100% local</span>
@@ -3665,7 +3665,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saving-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saving-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3678,7 +3678,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saving-pct-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saving-pct-light">100% local</span>
@@ -3701,14 +3701,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saving-pct-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saving-pct-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saving-pct-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saving-pct-dark">100% local</span>
@@ -3731,7 +3731,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saving-pct-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saving-pct-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3744,7 +3744,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saved-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saved-light">100% local</span>
@@ -3776,14 +3776,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saved-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saved-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saved-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saved-dark">100% local</span>
@@ -3815,7 +3815,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saved-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saved-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3828,7 +3828,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saved-tips-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saved-tips-light">100% local</span>
@@ -3858,18 +3858,18 @@
         <button class="mr-btn mr-btn--secondary" id="btn-record-again-saved-tips-light" type="button">Record again</button>
       </div>
     </section><div class="mr-tips" id="tips-saved-tips-light">
-      <p class="mr-tip" id="pin-hint-saved-tips-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-saved-tips-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saved-tips-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saved-tips-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-saved-tips-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-saved-tips-dark">100% local</span>
@@ -3899,11 +3899,11 @@
         <button class="mr-btn mr-btn--secondary" id="btn-record-again-saved-tips-dark" type="button">Record again</button>
       </div>
     </section><div class="mr-tips" id="tips-saved-tips-dark">
-      <p class="mr-tip" id="pin-hint-saved-tips-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Meet Recorder</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
+      <p class="mr-tip" id="pin-hint-saved-tips-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg><span>Pin <span class="js-app-name">Earwitness</span>: click the puzzle piece in the toolbar, then the pin.</span></p>
     </div></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-saved-tips-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-saved-tips-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3916,7 +3916,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-mic-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-mic-light">100% local</span>
@@ -3943,14 +3943,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-mic-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-mic-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-mic-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-mic-dark">100% local</span>
@@ -3977,7 +3977,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-mic-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-mic-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -3990,7 +3990,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-tab-closed-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-tab-closed-light">100% local</span>
@@ -4017,14 +4017,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-tab-closed-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-tab-closed-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-tab-closed-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-tab-closed-dark">100% local</span>
@@ -4051,7 +4051,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-tab-closed-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-tab-closed-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4064,7 +4064,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-capture-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-capture-light">100% local</span>
@@ -4091,14 +4091,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-capture-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-capture-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-capture-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-capture-dark">100% local</span>
@@ -4125,7 +4125,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-capture-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-capture-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4138,7 +4138,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-mic-first-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-mic-first-light">100% local</span>
@@ -4165,14 +4165,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-mic-first-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-mic-first-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-mic-first-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-mic-first-dark">100% local</span>
@@ -4199,7 +4199,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-mic-first-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-mic-first-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4212,7 +4212,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-crash-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-crash-light">100% local</span>
@@ -4258,14 +4258,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-crash-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-crash-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-crash-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-crash-dark">100% local</span>
@@ -4311,7 +4311,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-crash-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-crash-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4324,7 +4324,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-generic-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-generic-light">100% local</span>
@@ -4340,7 +4340,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
         </div>
         <h2 class="mr-title" id="error-title-error-generic-light">Something went wrong</h2>
-        <p class="mr-text" id="error-text-error-generic-light">Meet Recorder could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.</p>
+        <p class="mr-text" id="error-text-error-generic-light">Earwitness could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.</p>
         <!-- Technical reason (optional). Fill and unhide; keep it out of #error-text. -->
         <p class="mr-error-detail" id="error-detail-error-generic-light">Error: Offscreen document is not available.</p>
       </div>
@@ -4351,14 +4351,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-generic-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-generic-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-error-generic-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-error-generic-dark">100% local</span>
@@ -4374,7 +4374,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
         </div>
         <h2 class="mr-title" id="error-title-error-generic-dark">Something went wrong</h2>
-        <p class="mr-text" id="error-text-error-generic-dark">Meet Recorder could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.</p>
+        <p class="mr-text" id="error-text-error-generic-dark">Earwitness could not finish this action. Try again. If it happens again, report it on GitHub with the detail below.</p>
         <!-- Technical reason (optional). Fill and unhide; keep it out of #error-text. -->
         <p class="mr-error-detail" id="error-detail-error-generic-dark">Error: Offscreen document is not available.</p>
       </div>
@@ -4385,7 +4385,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-error-generic-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-error-generic-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4398,7 +4398,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recovery-ready-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recovery-ready-light">100% local</span>
@@ -4453,7 +4453,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-recovery-ready-light">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-recovery-ready-light">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-recovery-ready-light">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-recovery-ready-light" aria-describedby="notice-hint-recovery-ready-light" checked>
         </div>
@@ -4477,14 +4477,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recovery-ready-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recovery-ready-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recovery-ready-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recovery-ready-dark">100% local</span>
@@ -4539,7 +4539,7 @@
         <div class="mr-switch-row">
           <div class="mr-switch-row__text">
             <label class="mr-switch-row__label" for="notice-toggle-recovery-ready-dark">Post a notice in the call chat</label>
-            <span class="mr-switch-row__hint" id="notice-hint-recovery-ready-dark">Meet Recorder posts your message when the recording starts.</span>
+            <span class="mr-switch-row__hint" id="notice-hint-recovery-ready-dark">Earwitness posts your message when the recording starts.</span>
           </div>
           <input class="mr-switch js-notice-toggle" type="checkbox" role="switch" id="notice-toggle-recovery-ready-dark" aria-describedby="notice-hint-recovery-ready-dark" checked>
         </div>
@@ -4563,7 +4563,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recovery-ready-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recovery-ready-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>
@@ -4576,7 +4576,7 @@
 <div class="mr-popup mr-frame" data-theme="light">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recovery-two-light" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recovery-two-light">100% local</span>
@@ -4634,14 +4634,14 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recovery-two-light" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recovery-two-light" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
     <figure><figcaption>Dark</figcaption>
 <div class="mr-popup mr-frame" data-theme="dark">
   <header class="mr-header">
     <svg class="mr-header__logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#006457"/><g stroke="#fff"><path d="M2 7v2M5 4v8M8 6v4M11 4v8M14 7v2" stroke-width="2" stroke-linecap="round"/></g></svg>
-    <h1 class="mr-header__name js-app-name">Meet Recorder</h1>
+    <h1 class="mr-header__name js-app-name">Earwitness</h1>
     <span class="mr-pill" id="privacy-pill-recovery-two-dark" title="Nothing leaves your computer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
       <span id="privacy-pill-text-recovery-two-dark">100% local</span>
@@ -4699,7 +4699,7 @@
     </section></main>
   <footer class="mr-footer">
     <span>Saves to your Downloads folder</span>
-    <a href="https://github.com/ickweb3/meet-recorder#readme" id="link-help-recovery-two-dark" target="_blank" rel="noopener">Help</a>
+    <a href="https://github.com/ickweb3/earwitness#readme" id="link-help-recovery-two-dark" target="_blank" rel="noopener">Help</a>
   </footer>
 </div></figure>
   </div>

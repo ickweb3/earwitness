@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Meet Recorder",
-  "short_name": "Meet Recorder",
-  "version": "1.2.0",
-  "description": "Records Google Meet calls (you + everyone else) to a local audio file, automatically, with no bot.",
-  "homepage_url": "https://github.com/ickweb3/meet-recorder",
+  "name": "Earwitness: call recorder for Google Meet™",
+  "short_name": "Earwitness",
+  "version": "1.2.1",
+  "description": "A call recorder for Google Meet™: saves every call (you and everyone else) to a local audio file, on its own, with no bot.",
+  "homepage_url": "https://github.com/ickweb3/earwitness",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",
@@ -13,7 +13,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Meet Recorder",
+    "default_title": "Earwitness",
     "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon-idle-16.png",
